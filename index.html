@@ -1,2129 +1,825 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ระบบตัดเลขดับ ฮานอย VIP (ครบ 6 รอบ + เกลี่ยสมดุล 00-99)</title>
-    <style>
-        /* =========================================================
-           100% EMBEDDED DARK SLATE CSS (ZERO EXTERNAL CDNs)
-           ========================================================= */
-        :root {
-            --bg-main: #0f172a;
-            --bg-card: #1e293b;
-            --bg-input: #0b1120;
-            --border-card: #334155;
-            --text-primary: #f8fafc;
-            --text-secondary: #cbd5e1;
-            --text-muted: #94a3b8;
-            --accent-blue: #2563eb;
-            --accent-green: #10b981;
-            --accent-amber: #f59e0b;
-            --accent-rose: #f43f5e;
-            --accent-sky: #38bdf8;
-        }
-
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            min-height: 100vh;
-            background-color: var(--bg-main);
-            color: var(--text-primary);
-            font-family: -apple-system, BlinkMacSystemFont, "Sukhumvit Set", "Thonburi", "Sarabun", "Segoe UI", Roboto, sans-serif;
-            line-height: 1.45;
-            overflow-x: hidden;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 560px;
-            margin: 0 auto;
-            padding: 12px 12px 64px 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        /* Cards */
-        .card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-card);
-            border-radius: 16px;
-            padding: 15px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-        }
-
-        .card-amber {
-            background-color: #241d11;
-            border: 2px solid #d97706;
-            border-radius: 16px;
-            padding: 15px;
-            box-shadow: 0 4px 16px rgba(217, 119, 6, 0.22);
-        }
-
-        .card-green {
-            background-color: #112622;
-            border: 2px solid #059669;
-            border-radius: 16px;
-            padding: 15px;
-            box-shadow: 0 4px 16px rgba(5, 150, 105, 0.22);
-        }
-
-        /* Header */
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 8px;
-        }
-
-        .app-title {
-            margin: 0;
-            font-size: 16.5px;
-            font-weight: 800;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            line-height: 1.35;
-        }
-
-        .live-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background-color: #10b981;
-            box-shadow: 0 0 8px #10b981;
-            flex-shrink: 0;
-        }
-
-        .sub-date {
-            margin: 4px 0 0 0;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .save-badge-text {
-            margin: 3px 0 0 0;
-            font-size: 11px;
-            font-weight: 700;
-            color: #34d399;
-        }
-
-        .pill-sky {
-            padding: 4px 10px;
-            border-radius: 10px;
-            font-size: 11px;
-            font-weight: 800;
-            background-color: rgba(56, 189, 248, 0.16);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            white-space: nowrap;
-        }
-
-        /* New-Day Tipster Prompt */
-        .banner-newday {
-            background-color: #451a03;
-            border: 2px solid #f59e0b;
-            border-radius: 16px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .banner-newday-title {
-            margin: 0 0 4px 0;
-            font-size: 14px;
-            font-weight: 800;
-            color: #fcd34d;
-        }
-
-        .banner-newday-desc {
-            margin: 0;
-            font-size: 12px;
-            color: #fef3c7;
-        }
-
-        /* Buttons (Min height 44px for mobile ergonomics) */
-        button {
-            font-family: inherit;
-            cursor: pointer;
-            border: none;
-            outline: none;
-            min-height: 44px;
-            transition: transform 0.08s ease, background-color 0.15s ease;
-        }
-
-        button:active {
-            transform: scale(0.97);
-        }
-
-        .btn-blue-full {
-            width: 100%;
-            padding: 13px 16px;
-            border-radius: 14px;
-            background-color: #2563eb;
-            color: #ffffff;
-            font-size: 15px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.42);
-        }
-
-        .btn-blue-full:disabled {
-            opacity: 0.65;
-            cursor: wait;
-        }
-
-        .btn-green-full {
-            width: 100%;
-            padding: 14px 16px;
-            border-radius: 14px;
-            background-color: #059669;
-            color: #ffffff;
-            font-size: 15px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.42);
-        }
-
-        .btn-sub {
-            padding: 10px 12px;
-            border-radius: 12px;
-            background-color: #334155;
-            color: #f8fafc;
-            font-size: 12px;
-            font-weight: 700;
-            border: 1px solid #475569;
-            text-align: center;
-        }
-
-        .btn-sub-sky {
-            padding: 10px 12px;
-            border-radius: 12px;
-            background-color: rgba(2, 132, 199, 0.22);
-            color: #7dd3fc;
-            font-size: 12px;
-            font-weight: 800;
-            border: 1px solid #0284c7;
-            text-align: center;
-        }
-
-        .btn-amber-solid {
-            padding: 10px 12px;
-            border-radius: 12px;
-            background-color: #f59e0b;
-            color: #0f172a;
-            font-size: 12px;
-            font-weight: 800;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-        }
-
-        /* 2x3 Status Grid for 6 Rounds */
-        .status-grid-2x3 {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .round-card {
-            background-color: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 9px 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-
-        .round-card.ready {
-            border-color: #059669;
-            background-color: rgba(6, 78, 59, 0.25);
-        }
-
-        .round-card.vip-ready {
-            border-color: #0284c7;
-            background-color: rgba(12, 74, 110, 0.25);
-        }
-
-        .round-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 11.5px;
-            font-weight: 800;
-            color: #e2e8f0;
-        }
-
-        .round-time {
-            font-size: 10px;
-            color: #94a3b8;
-            font-weight: 700;
-        }
-
-        .round-nums {
-            font-family: monospace;
-            font-size: 15px;
-            font-weight: 800;
-            color: #34d399;
-            letter-spacing: 1px;
-        }
-
-        .round-nums.waiting {
-            font-family: inherit;
-            font-size: 12px;
-            color: #fbbf24;
-            letter-spacing: 0;
-        }
-
-        .round-nums.vip {
-            color: #38bdf8;
-        }
-
-        .round-status-txt {
-            font-size: 10.5px;
-            color: #94a3b8;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .round-status-txt.green {
-            color: #6ee7b7;
-        }
-
-        .fetch-toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-top: 10px;
-            flex-wrap: wrap;
-        }
-
-        .btn-tiny-force {
-            min-height: 36px;
-            padding: 6px 10px;
-            border-radius: 10px;
-            background-color: #1e293b;
-            border: 1px solid #475569;
-            color: #cbd5e1;
-            font-size: 11px;
-            font-weight: 700;
-        }
-
-        /* Strategy Selector & Finance Box */
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 13.5px;
-            font-weight: 800;
-            color: #e2e8f0;
-            margin-bottom: 10px;
-        }
-
-        .mode-grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-
-        .mode-btn {
-            padding: 10px 6px;
-            border-radius: 12px;
-            background-color: #0f172a;
-            color: #cbd5e1;
-            border: 1px solid #334155;
-            font-size: 12.5px;
-            font-weight: 800;
-            line-height: 1.3;
-            text-align: center;
-        }
-
-        .mode-btn.active {
-            background-color: #059669;
-            color: #ffffff;
-            border: 2px solid #34d399;
-            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
-        }
-
-        .mode-sub {
-            display: block;
-            font-size: 10px;
-            font-weight: 600;
-            opacity: 0.9;
-            margin-top: 2px;
-        }
-
-        .finance-grid-3 {
-            margin-top: 12px;
-            background-color: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 10px 8px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            text-align: center;
-        }
-
-        .fin-label {
-            font-size: 11px;
-            color: var(--text-muted);
-            display: block;
-        }
-
-        .fin-val {
-            font-size: 13.5px;
-            font-weight: 800;
-            display: block;
-            margin-top: 2px;
-        }
-
-        /* Input Cards */
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .input-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .input-label {
-            font-size: 13.5px;
-            font-weight: 800;
-            color: #f8fafc;
-        }
-
-        .input-badge {
-            font-size: 11px;
-            font-family: monospace;
-            font-weight: 800;
-            color: #38bdf8;
-            white-space: nowrap;
-        }
-
-        .dual-box-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr auto;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .mini-box-wrap {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-
-        .mini-box-tag {
-            font-size: 10.5px;
-            font-weight: 700;
-            color: #94a3b8;
-        }
-
-        .num-input-2d {
-            width: 100%;
-            min-height: 46px;
-            background-color: var(--bg-input);
-            border: 2px solid #334155;
-            border-radius: 12px;
-            padding: 8px 10px;
-            font-size: 19px;
-            font-family: monospace;
-            font-weight: 800;
-            letter-spacing: 2px;
-            color: #ffffff;
-            text-align: center;
-            outline: none;
-        }
-
-        .num-input-2d:focus {
-            border-color: #38bdf8;
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
-        }
-
-        .btn-clear-mini {
-            min-height: 46px;
-            margin-top: 17px;
-            padding: 0 12px;
-            border-radius: 12px;
-            background-color: #334155;
-            color: #cbd5e1;
-            font-size: 12px;
-            font-weight: 700;
-            border: 1px solid #475569;
-        }
-
-        /* Toggle Switches for Morning Mode & Doubles */
-        .toggle-row {
-            display: flex;
-            gap: 6px;
-            margin-top: 2px;
-        }
-
-        .toggle-pill {
-            flex: 1;
-            min-height: 38px;
-            padding: 6px 8px;
-            border-radius: 10px;
-            background-color: #0f172a;
-            border: 1px solid #334155;
-            color: #94a3b8;
-            font-size: 11.5px;
-            font-weight: 800;
-        }
-
-        .toggle-pill.active {
-            background-color: #0284c7;
-            border-color: #38bdf8;
-            color: #ffffff;
-        }
-
-        /* Tipster Input & One-Handed Space Helper */
-        .tipster-input {
-            width: 100%;
-            min-height: 50px;
-            background-color: var(--bg-input);
-            border: 2px solid #d97706;
-            border-radius: 12px;
-            padding: 10px 14px;
-            font-size: 18px;
-            font-family: monospace;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            color: #fef3c7;
-            outline: none;
-        }
-
-        .tipster-input:focus {
-            border-color: #fbbf24;
-            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
-        }
-
-        .helper-row {
-            display: flex;
-            gap: 8px;
-        }
-
-        .btn-space-gold {
-            flex: 3;
-            padding: 12px;
-            border-radius: 12px;
-            background-color: #b45309;
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 800;
-            border: 1px solid #f59e0b;
-        }
-
-        .btn-clear-gold {
-            flex: 1;
-            padding: 12px 10px;
-            border-radius: 12px;
-            background-color: #334155;
-            color: #cbd5e1;
-            font-size: 12px;
-            font-weight: 700;
-            border: 1px solid #475569;
-        }
-
-        /* Results Grid & Decade Bar */
-        .result-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 10px;
-        }
-
-        .result-title {
-            margin: 0;
-            font-size: 17px;
-            font-weight: 800;
-            color: #34d399;
-        }
-
-        .badge-cut {
-            font-size: 11px;
-            font-weight: 800;
-            padding: 4px 9px;
-            border-radius: 8px;
-            background-color: rgba(244, 63, 94, 0.16);
-            color: #fda4af;
-            border: 1px solid rgba(244, 63, 94, 0.35);
-        }
-
-        .balance-toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 8px;
-        }
-
-        .balance-caption {
-            font-size: 11.5px;
-            font-weight: 700;
-            color: #7dd3fc;
-        }
-
-        .btn-shuffle {
-            min-height: 36px;
-            padding: 6px 12px;
-            border-radius: 10px;
-            background-color: rgba(2, 132, 199, 0.25);
-            border: 1px solid #38bdf8;
-            color: #e0f2fe;
-            font-size: 11.5px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        .decade-bar {
-            display: grid;
-            grid-template-columns: repeat(10, 1fr);
-            gap: 3px;
-            background-color: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 10px;
-            padding: 6px 4px;
-            margin-bottom: 12px;
-            text-align: center;
-        }
-
-        .decade-cell {
-            display: flex;
-            flex-direction: column;
-            font-size: 10px;
-            line-height: 1.25;
-        }
-
-        .decade-head {
-            color: #94a3b8;
-            font-weight: 700;
-        }
-
-        .decade-num {
-            color: #34d399;
-            font-weight: 800;
-            font-family: monospace;
-            font-size: 11px;
-        }
-
-        .grid-5-cols {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-
-        .bet-pill {
-            background-color: #0f172a;
-            border: 1.5px solid #10b981;
-            border-radius: 10px;
-            padding: 10px 4px;
-            text-align: center;
-            font-family: monospace;
-            font-size: 17px;
-            font-weight: 800;
-            color: #ffffff;
-            letter-spacing: 1px;
-        }
-
-        /* Accordion & Layer Breakdown */
-        details {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-card);
-            border-radius: 16px;
-            overflow: hidden;
-        }
-
-        summary {
-            min-height: 48px;
-            padding: 12px 15px;
-            font-size: 13px;
-            font-weight: 800;
-            color: #f8fafc;
-            cursor: pointer;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .accordion-body {
-            padding: 12px 15px 15px 15px;
-            border-top: 1px solid #334155;
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-        }
-
-        .layer-box {
-            background-color: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 10px 12px;
-        }
-
-        .layer-box.sky {
-            background-color: #0c1f33;
-            border-color: #0284c7;
-        }
-
-        .layer-title-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 12px;
-            font-weight: 800;
-            color: #e2e8f0;
-            margin-bottom: 4px;
-        }
-
-        .layer-nums {
-            font-family: monospace;
-            font-size: 12px;
-            color: #fda4af;
-            word-break: break-word;
-            line-height: 1.5;
-        }
-
-        .layer-nums.sky {
-            color: #7dd3fc;
-        }
-
-        .code-textarea {
-            width: 100%;
-            background-color: var(--bg-input);
-            border: 1px solid #475569;
-            border-radius: 10px;
-            padding: 10px;
-            color: #e2e8f0;
-            font-family: monospace;
-            font-size: 11px;
-            resize: none;
-            outline: none;
-        }
-
-        /* Toast */
-        .toast {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background-color: #10b981;
-            color: #052e22;
-            font-weight: 800;
-            font-size: 13px;
-            padding: 12px 20px;
-            border-radius: 999px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-            z-index: 9999;
-            opacity: 0;
-            transition: transform 0.25s ease, opacity 0.25s ease;
-            white-space: nowrap;
-            max-width: 92vw;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>ตัดเลขดับ ฮานอย VIP (สูตรเน้น 2 เด้ง)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #162032;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 14px 12px 52px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+    }
+    .container { max-width: 540px; margin: 0 auto; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .title { font-size: 1.12rem; font-weight: 700; margin: 0; color: #fff; }
+    .subtitle { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .badge-save {
+      font-size: 0.72rem;
+      background: var(--green-bg);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .tag-blue { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+    .tag-amber { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .tag-green { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+    .tag-gray { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.08s;
+      color: #fff;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); width: 100%; }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+    .btn-green { background: var(--green); width: 100%; color: #052e16; font-weight: 700; }
+    .btn-ghost {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+    }
+    .btn-danger {
+      background: var(--red-bg);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+    }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .status-bar {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+      background: var(--card-soft);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(51, 65, 85, 0.6);
+    }
+    .draw-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+    }
+    .draw-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .draw-info { display: flex; flex-direction: column; }
+    .draw-name { font-size: 0.88rem; font-weight: 600; color: #f1f5f9; }
+    .draw-sub { font-size: 0.72rem; color: var(--muted); }
+    .draw-inputs { display: flex; align-items: center; gap: 6px; }
+    input[type="text"], textarea {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+    .num-box {
+      width: 48px;
+      height: 36px;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .num-box:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .mode-pill {
+      font-size: 0.72rem;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #93c5fd;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .mode-pill.off { color: #64748b; border-color: #1e293b; text-decoration: line-through; }
+    .mode-pill.both { color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
+    textarea {
+      width: 100%;
+      min-height: 64px;
+      padding: 10px;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .mix-meter {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 0.74rem;
+    }
+    .mix-pill {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .mix-pill strong { color: #f8fafc; font-size: 0.84rem; }
+    .mix-pill.highlight { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.08); }
+    .mix-pill.highlight strong { color: #34d399; }
+    .dist-bar {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .dist-cell {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 2px;
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .dist-cell strong { display: block; color: #34d399; font-size: 0.8rem; }
+    .grid-40 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin: 12px 0;
+    }
+    .num-card {
+      background: #0f172a;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #ecfdf5;
+      border-radius: 9px;
+      padding: 9px 0;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .num-card.mixed {
+      border-color: rgba(52, 211, 153, 0.75);
+      background: linear-gradient(180deg, #0f172a 0%, #0d2622 100%);
+    }
+    details {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+    summary { cursor: pointer; font-weight: 600; color: #93c5fd; }
+    .cut-list { margin-top: 8px; line-height: 1.7; word-break: break-word; color: #94a3b8; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #052e16;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <!-- 1. Header Card -->
-        <header class="card">
-            <div class="header-top">
-                <div>
-                    <h1 class="app-title">
-                        <span class="live-dot"></span>
-                        <span>ระบบตัดเลขดับ ฮานอย VIP (ครบ 6 รอบ + เกลี่ยสมดุล 00-99)</span>
-                    </h1>
-                    <p id="thai-clock-label" class="sub-date">กำลังโหลดวันที่และเวลาไทย...</p>
-                    <p id="save-status-label" class="save-badge-text">💾 บันทึกถาวร 4 ชั้น (พร้อมใช้งาน)</p>
-                </div>
-                <span class="pill-sky">ครบ 6 รอบ</span>
-            </div>
-        </header>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1 class="title">ตัดเลขดับ ฮานอย VIP (สูตร 2 เด้ง)</h1>
+      <div class="subtitle" id="todayLabel">กำลังตรวจสอบวันที่...</div>
+    </div>
+    <span class="badge-save" id="saveBadge">💾 บันทึกอัตโนมัติ</span>
+  </div>
 
-        <!-- New-Day Tipster Prompt Banner -->
-        <div id="newday-tipster-banner" class="banner-newday hidden">
-            <div>
-                <p class="banner-newday-title">📅 พบเลขเจาะอาจารย์ค้างจากวันก่อน (<span id="old-tipster-date"></span>)</p>
-                <p class="banner-newday-desc">เลขเดิม: <strong id="old-tipster-nums" style="font-family: monospace; color: #fff;"></strong> — ต้องการล้างเพื่อใส่โพยวันนี้หรือไม่?</p>
-            </div>
-            <div class="grid-2">
-                <button type="button" class="btn-amber-solid" onclick="clearOldTipsterOnNewDay()">ล้างเลขอาจารย์เก่า</button>
-                <button type="button" class="btn-sub" onclick="keepOldTipsterToday()">คงเลขเดิมไว้วันนี้</button>
-            </div>
-        </div>
+  <!-- ดึงผลอัตโนมัติ -->
+  <div class="card">
+    <button class="btn btn-primary" id="btnFetch" onclick="fetchResults(false)">
+      🔄 อัปเดตผล 8 รอบจาก ผลหวย.com อัตโนมัติ
+    </button>
+    <div class="row-actions">
+      <button class="btn btn-ghost" style="flex:1" onclick="fetchResults(true)">ดึงผลล่าสุด (ข้ามเช็กวันที่)</button>
+      <button class="btn btn-danger" onclick="clearTodayDraws()">ล้างผลวันนี้</button>
+    </div>
+    <div class="status-bar" id="fetchStatus">พร้อมดึงข้อมูล • คุ้มครองเลขผสม &amp; ตัดตรงกลุ่มเสริมตามสถิติ 127 งวด</div>
+  </div>
 
-        <!-- 2. Auto-Fetch 6 Rounds Card -->
-        <section class="card">
-            <button type="button" id="btn-fetch-all" class="btn-blue-full" onclick="fetchSixRounds(false, false)">
-                <span>🔄</span>
-                <span id="btn-fetch-label">อัปเดตผลครบ 6 รอบจาก ผลหวย.com อัตโนมัติ</span>
-            </button>
+  <!-- กลุ่มที่ 1: กลุ่มหลัก (ตัดตรง + กลับ) -->
+  <div class="card">
+    <div class="card-title">
+      <span>1. กลุ่มหลัก (ตัดตรง + กลับ)</span>
+      <span class="tag tag-blue">4 ตัว/รอบ</span>
+    </div>
+    <div id="groupMain"></div>
+  </div>
 
-            <!-- 2x3 Status Cards Grid -->
-            <div class="status-grid-2x3">
-                <!-- 1. VIP Yesterday -->
-                <div id="card-st-vip" class="round-card vip-ready">
-                    <div class="round-head">
-                        <span>1. ฮานอย VIP (เมื่อวาน)</span>
-                        <span class="round-time">19:30</span>
-                    </div>
-                    <div id="val-st-vip" class="round-nums vip">91 / 42</div>
-                    <div id="txt-st-vip" class="round-status-txt green">ฐานตั้งต้น (4 ธ.ค. 69)</div>
-                </div>
+  <!-- กลุ่มที่ 2: กลุ่มเสริมแม่นตรง (ตัดเฉพาะตัวตรง) -->
+  <div class="card">
+    <div class="card-title">
+      <span>2. กลุ่มเสริมแม่นตรง (เซฟตัวกลับ)</span>
+      <span class="tag tag-amber">ซ้ำตรงต่ำ 1.6%–2.4%</span>
+    </div>
+    <div id="groupPrecise"></div>
+  </div>
 
-                <!-- 2. Morning Today -->
-                <div id="card-st-morning" class="round-card">
-                    <div class="round-head">
-                        <span>6. ฮานอยเช้า</span>
-                        <span class="round-time">08:30</span>
-                    </div>
-                    <div id="val-st-morning" class="round-nums waiting">รอผลออกวันนี้</div>
-                    <div id="txt-st-morning" class="round-status-txt">ยังไม่ดึงข้อมูล</div>
-                </div>
+  <!-- กลุ่มที่ 3: กลุ่มสำรอง -->
+  <div class="card">
+    <div class="card-title">
+      <span>3. กลุ่มสำรอง (เปิดเฉพาะวันขาดเลข)</span>
+      <span class="tag tag-gray">ค่าเริ่มต้น: ปิด</span>
+    </div>
+    <div id="groupReserve"></div>
+  </div>
 
-                <!-- 3. Adhoc Today -->
-                <div id="card-st-adhoc" class="round-card">
-                    <div class="round-head">
-                        <span>4. ฮานอยเฉพาะกิจ</span>
-                        <span class="round-time">16:30</span>
-                    </div>
-                    <div id="val-st-adhoc" class="round-nums waiting">รอผลออกวันนี้</div>
-                    <div id="txt-st-adhoc" class="round-status-txt">ยังไม่ดึงข้อมูล</div>
-                </div>
+  <!-- เลขเจาะอาจารย์ & ตัวตัดโครงสร้าง -->
+  <div class="card">
+    <div class="card-title">
+      <span>4. เลขเจาะอาจารย์ &amp; ตัวตัดโครงสร้าง</span>
+      <span class="tag tag-blue" id="teacherCount">0 ตัว</span>
+    </div>
+    <textarea id="teacherInput" placeholder="พิมพ์เลขอาจารย์ เช่น 06 84 01 03 07 41 (ระบบบันทึกให้อัตโนมัติ)" oninput="onTeacherChange()"></textarea>
+    <div class="row-actions">
+      <button class="btn btn-ghost" onclick="insertSpace()">␣ เว้นวรรค</button>
+      <button class="btn btn-ghost" onclick="keepTeacherToday()">📌 คงเลขเดิมไว้วันนี้</button>
+      <button class="btn btn-danger" onclick="clearTeacher()">ล้างเลขอาจารย์</button>
+    </div>
+    <div class="toggle-grid">
+      <label class="toggle-item">
+        <span>ตัดเลขเบิ้ล (00-99)</span>
+        <input type="checkbox" id="chkDouble" checked onchange="saveAndCalc()" />
+      </label>
+      <label class="toggle-item">
+        <span>ตัดเลขพี่น้อง (01,10..)</span>
+        <input type="checkbox" id="chkSibling" checked onchange="saveAndCalc()" />
+      </label>
+    </div>
+  </div>
 
-                <!-- 4. Special Today -->
-                <div id="card-st-special" class="round-card">
-                    <div class="round-head">
-                        <span>2. ฮานอยพิเศษ</span>
-                        <span class="round-time">17:30</span>
-                    </div>
-                    <div id="val-st-special" class="round-nums waiting">รอผลออกวันนี้</div>
-                    <div id="txt-st-special" class="round-status-txt">ยังไม่ดึงข้อมูล</div>
-                </div>
-
-                <!-- 5. Union Today -->
-                <div id="card-st-union" class="round-card">
-                    <div class="round-head">
-                        <span>5. ฮานอยสามัคคี</span>
-                        <span class="round-time">17:30</span>
-                    </div>
-                    <div id="val-st-union" class="round-nums waiting">รอผลออกวันนี้</div>
-                    <div id="txt-st-union" class="round-status-txt">ยังไม่ดึงข้อมูล</div>
-                </div>
-
-                <!-- 6. Normal Today -->
-                <div id="card-st-normal" class="round-card">
-                    <div class="round-head">
-                        <span>3. ฮานอยปกติ</span>
-                        <span class="round-time">18:30</span>
-                    </div>
-                    <div id="val-st-normal" class="round-nums waiting">รอผลออกวันนี้</div>
-                    <div id="txt-st-normal" class="round-status-txt">ยังไม่ดึงข้อมูล</div>
-                </div>
-            </div>
-
-            <div class="fetch-toolbar">
-                <span id="last-sync-text" style="font-size: 11px; color: #94a3b8;">ปกป้องช่องเลขอาจารย์อัตโนมัติ</span>
-                <button type="button" class="btn-tiny-force" onclick="fetchSixRounds(false, true)">ดึงผลล่าสุดแม้คนละวัน</button>
-            </div>
-
-            <!-- Collapsible URL Settings -->
-            <details style="margin-top: 10px; background-color: #0f172a;">
-                <summary style="min-height: 40px; padding: 8px 12px; font-size: 11.5px; color: #94a3b8;">
-                    <span>⚙️ ตั้งค่า URL ของ Google Apps Script (/exec)</span>
-                    <span>▼</span>
-                </summary>
-                <div class="accordion-body" style="padding: 10px 12px;">
-                    <textarea id="gas-url-field" rows="2" class="code-textarea" placeholder="วางลิงก์ /exec ที่นี่..."></textarea>
-                    <div class="grid-2">
-                        <button type="button" class="btn-sub-sky" onclick="saveGasUrl()">บันทึกลิงก์ใหม่</button>
-                        <button type="button" class="btn-sub" onclick="resetGasUrl()">คืนค่าลิงก์หลัก</button>
-                    </div>
-                </div>
-            </details>
-        </section>
-
-        <!-- 3. Strategy Mode Selector & ROI Calculator -->
-        <section class="card">
-            <div class="section-header">
-                <span>🎯 เลือกสูตรจำนวนเลขแทง (บน + ล่าง)</span>
-                <span style="font-size: 11px; color: #34d399;">ตัวละ 20 บ. • เรต 100</span>
-            </div>
-
-            <div class="mode-grid-3">
-                <button type="button" id="mode-btn-40" class="mode-btn active" onclick="setBetMode(40)">
-                    สูตร 40 ตัว
-                    <span class="mode-sub">(ตัด 60) แนะนำ</span>
-                </button>
-                <button type="button" id="mode-btn-50" class="mode-btn" onclick="setBetMode(50)">
-                    สูตร 50 ตัว
-                    <span class="mode-sub">(ตัด 50)</span>
-                </button>
-                <button type="button" id="mode-btn-60" class="mode-btn" onclick="setBetMode(60)">
-                    สูตร 60 ตัว
-                    <span class="mode-sub">(ตัด 40)</span>
-                </button>
-            </div>
-
-            <div class="finance-grid-3">
-                <div>
-                    <span id="fin-label-sets" class="fin-label">ทุนรวม (80 ชุด)</span>
-                    <span id="fin-val-cap" class="fin-val" style="color: #ffffff;">1,600 บ.</span>
-                </div>
-                <div>
-                    <span class="fin-label">เข้า 1 เด้ง</span>
-                    <span id="fin-val-hit1" class="fin-val" style="color: #34d399;">+400 บ.</span>
-                </div>
-                <div>
-                    <span class="fin-label">เข้า 2 เด้ง</span>
-                    <span id="fin-val-hit2" class="fin-val" style="color: #fbbf24;">+2,400 บ.</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. Filter Layers Inputs -->
-        <!-- Layer 1: VIP Yesterday -->
-        <section class="card input-group">
-            <div class="input-head">
-                <span class="input-label">ชั้นที่ 1: ฮานอย VIP เมื่อวาน (ตัดตรง + กลับ)</span>
-                <span id="badge-l1" class="input-badge">4 ตัว</span>
-            </div>
-            <div class="dual-box-row">
-                <div class="mini-box-wrap">
-                    <span class="mini-box-tag">บน 2 ตัว</span>
-                    <input type="text" id="vipTop" inputmode="numeric" maxlength="2" placeholder="91" class="num-input-2d">
-                </div>
-                <div class="mini-box-wrap">
-                    <span class="mini-box-tag">ล่าง 2 ตัว</span>
-                    <input type="text" id="vipBot" inputmode="numeric" maxlength="2" placeholder="42" class="num-input-2d">
-                </div>
-                <button type="button" class="btn-clear-mini" onclick="clearPairInputs('vipTop', 'vipBot')">ล้าง</button>
-            </div>
-        </section>
-
-        <!-- Layer 2: Special Today -->
-        <section class="card input-group">
-            <div class="input-head">
-                <span class="input-label">ชั้นที่ 2: ฮานอยพิเศษ วันนี้ 17:30 น. (ตรง + กลับ)</span>
-                <span id="badge-l2" class="input-badge">0 ตัว</span>
-            </div>
-            <div class="dual-box-row">
-                <div class="mini-box-wrap">
-                    <span class="mini-box-tag">บน 2 ตัว</span>
-                    <input type="text" id="specialTop" inputmode="numeric" maxlength="2" placeholder="--" class="num-input-2d">
-                </div>
-                <div class="mini-box-wrap">
-                    <span class="mini-box-tag">ล่าง 2 ตัว</span>
-                    <input type="text" id="specialBot" inputmode="numeric" maxlength="2" placeholder="--" class="num-input-2d">
-                </div>
-                <button type="button" class="btn-clear-mini" onclick="clearPairInputs('specialTop', 'specialBot')">ล้าง</button>
-            </div>
-        </section>
-
-        <!-- Layer 3: Normal Today -->
-        <section class="card input-group">
-            <div class="input-head">
-                <span class="input-label">ชั้นที่ 3: ฮานอยปกติ วันนี้ 18:30 น. (ตรง + กลับ)</span>
-                <span id="badge-l3" class="input-badge">0 ตัว</span>
-            </div>
-            <div class="dual-box-row">
-                <div class="mini-box-wrap">
-                    <span class="mini-box-tag">บน 2 ตัว</span>
-                    <input type="text" id="normalTop" inputmode="numeric" maxlength="2" placeholder="--" class="num-input-2d">
-                </div>
-                <div class="mini-box-wrap">
-                    <span class="mini-box-tag">ล่าง 2 ตัว</span>
-                    <input type="text" id="normalBot" inputmode="numeric" maxlength="2" placeholder="--" class="num-input-2d">
-                </div>
-                <button type="button" class="btn-clear-mini" onclick="clearPairInputs('normalTop', 'normalBot')">ล้าง</button>
-            </div>
-        </section>
-
-        <!-- Layer 4: Adhoc Today (16:30) -->
-        <section class="card input-group">
-            <div class="input-head">
-                <span class="input-label">ชั้นที่ 4: ฮานอยเฉพาะกิจ 16:30 น. (ไม่ซ้ำ 94.3%)</span>
-                <span id="badge-l4" class="input-badge">0 ตัว</span>
-            </div>
-            <div class="dual-box-row">
-                <div class="mini-box-wrap">
-                    <span class="mini-box-tag">บน 2 ตัว</span>
-                    <input type="text" id="adhocTop" inputmode="numeric" maxlength="2" placeholder="--" class="num-input-2d">
-                </div>
-                <div class="mini-box-wrap">
-                    <span class="mini-box-tag">ล่าง 2 ตัว</span>
-                    <input type="text" id="adhocBot" inputmode="numeric" maxlength="2" placeholder="--" class="num-input-2d">
-                </div>
-                <button type="button" class="btn-clear-mini" onclick="clearPairInputs('adhocTop', 'adhocBot')">ล้าง</button>
-            </div>
-        </section>
-
-        <!-- Layer 5: Union Today (17:30) -->
-        <section class="card input-group">
-            <div class="input-head">
-                <span class="input-label">ชั้นที่ 5: ฮานอยสามัคคี 17:30 น. (ไม่ซ้ำ 93.7%)</span>
-                <span id="badge-l5" class="input-badge">0 ตัว</span>
-            </div>
-            <div class="dual-box-row">
-                <div class="mini-box-wrap">
-                    <span class="mini-box-tag">บน 2 ตัว</span>
-                    <input type="text" id="unionTop" inputmode="numeric" maxlength="2" placeholder="--" class="num-input-2d">
-                </div>
-                <div class="mini-box-wrap">
-                    <span class="mini-box-tag">ล่าง 2 ตัว</span>
-                    <input type="text" id="unionBot" inputmode="numeric" maxlength="2" placeholder="--" class="num-input-2d">
-                </div>
-                <button type="button" class="btn-clear-mini" onclick="clearPairInputs('unionTop', 'unionBot')">ล้าง</button>
-            </div>
-        </section>
-
-        <!-- Layer 6: Morning Today (08:30) with Direct / Direct+Reverse Switch -->
-        <section class="card input-group">
-            <div class="input-head">
-                <span class="input-label">ชั้นที่ 6: ฮานอยเช้า วันนี้ 08:30 น.</span>
-                <span id="badge-l6" class="input-badge">0 ตัว</span>
-            </div>
-            <div class="dual-box-row">
-                <div class="mini-box-wrap">
-                    <span class="mini-box-tag">บน 2 ตัว</span>
-                    <input type="text" id="morningTop" inputmode="numeric" maxlength="2" placeholder="--" class="num-input-2d">
-                </div>
-                <div class="mini-box-wrap">
-                    <span class="mini-box-tag">ล่าง 2 ตัว</span>
-                    <input type="text" id="morningBot" inputmode="numeric" maxlength="2" placeholder="--" class="num-input-2d">
-                </div>
-                <button type="button" class="btn-clear-mini" onclick="clearPairInputs('morningTop', 'morningBot')">ล้าง</button>
-            </div>
-            <div class="toggle-row">
-                <button type="button" id="morning-mode-direct" class="toggle-pill active" onclick="setMorningReverse(false)">ตัดเฉพาะตัวตรง (แนะนำ)</button>
-                <button type="button" id="morning-mode-both" class="toggle-pill" onclick="setMorningReverse(true)">ตัดตรง + กลับ</button>
-            </div>
-        </section>
-
-        <!-- Layer 7: Doubles Switch -->
-        <section class="card input-group">
-            <div class="input-head">
-                <span class="input-label">ชั้นที่ 7: เลขเบิ้ล (00, 11, 22 ... 99)</span>
-                <span id="badge-l7" class="input-badge">10 ตัว</span>
-            </div>
-            <div class="toggle-row">
-                <button type="button" id="doubles-on" class="toggle-pill active" onclick="setCutDoubles(true)">เปิดตัดเลขเบิ้ล (แนะนำ)</button>
-                <button type="button" id="doubles-off" class="toggle-pill" onclick="setCutDoubles(false)">ปิด (เก็บเลขเบิ้ลไว้)</button>
-            </div>
-        </section>
-
-        <!-- Layer 8: Tipster / Hot Numbers (Gold Card) -->
-        <section class="card-amber input-group">
-            <div class="input-head">
-                <label for="tipsterInput" class="input-label" style="color: #fcd34d;">⭐ ชั้นที่ 8: เลขเจาะอาจารย์ / เลขกระแส (ตรง + กลับ)</label>
-                <span id="badge-l8" class="input-badge" style="color: #fcd34d;">0 ตัว</span>
-            </div>
-            <p style="margin: 0; font-size: 11px; color: #fde68a;">บันทึกถาวร 4 ชั้น • กดปุ่มอัปเดตผลด้านบนจะไม่ลบช่องนี้</p>
-            <input type="text" id="tipsterInput" inputmode="numeric" autocomplete="off"
-                placeholder="พิมพ์เลขเช่น 06 84 01 03 07 41" class="tipster-input">
-            <div class="helper-row">
-                <button type="button" class="btn-space-gold" onmousedown="event.preventDefault()" onclick="insertTipsterSpace()">␣ เว้นวรรค</button>
-                <button type="button" class="btn-clear-gold" onmousedown="event.preventDefault()" onclick="clearTipsterField()">ล้างช่อง</button>
-            </div>
-        </section>
-
-        <!-- 5. Final Balanced Bet Numbers Output -->
-        <section class="card-green">
-            <div class="result-top">
-                <h2 id="final-title" class="result-title">ชุดเลขแทง 40 ตัว</h2>
-                <span id="final-cut-badge" class="badge-cut">ตัดออก 60 ตัว</span>
-            </div>
-
-            <div class="balance-toolbar">
-                <span class="balance-caption">⚖️ สัดส่วนหลักสิบ 0x–9x (กระจายสมดุล ไม่ตัดหาง)</span>
-                <button type="button" class="btn-shuffle" onclick="rotateBalanceSeed()">🔀 สลับชุดเกลี่ยสมดุล</button>
-            </div>
-
-            <!-- 0x to 9x Decade Bar -->
-            <div id="decade-summary-bar" class="decade-bar"></div>
-
-            <!-- 5-Column Grid -->
-            <div id="bet-numbers-grid" class="grid-5-cols"></div>
-
-            <!-- Copy Actions -->
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-                <button type="button" class="btn-green-full" onclick="copyBetList('space')">
-                    <span>📋</span>
-                    <span>คัดลอกแบบเว้นวรรค (พร้อมวางแทง)</span>
-                </button>
-                <div class="grid-2">
-                    <button type="button" class="btn-sub" onclick="copyBetList('newline')">คัดลอกแบบขึ้นบรรทัดใหม่</button>
-                    <button type="button" class="btn-sub" onclick="copyBetList('lines')">คัดลอกแบบแถวละ 10 ตัว</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. Accordion: Detailed Breakdown of All Layers + Stratified Trim -->
-        <details>
-            <summary>
-                <span id="accordion-summary-title">📊 ดูรายละเอียดเลขที่ถูกตัดทิ้งแต่ละชั้น + เกลี่ยสมดุล</span>
-                <span>▼</span>
-            </summary>
-            <div id="layers-detail-body" class="accordion-body"></div>
-        </details>
-
-        <!-- 7. Backup & Restore -->
-        <section class="card" style="display: flex; flex-direction: column; gap: 10px;">
-            <div class="section-header" style="margin: 0;">
-                <span>🔐 สำรอง & กู้คืนข้อมูล (ข้ามเบราว์เซอร์)</span>
-            </div>
-            <div class="grid-2">
-                <button type="button" class="btn-sub" style="color: #34d399;" onclick="copyBackupToken()">📤 คัดลอกโค้ดสำรอง</button>
-                <button type="button" class="btn-sub" style="color: #38bdf8;" onclick="toggleRestorePanel()">📥 วางโค้ดกู้คืน</button>
-            </div>
-            <div id="restore-panel" class="hidden" style="display: flex; flex-direction: column; gap: 8px;">
-                <textarea id="restore-textarea" rows="2" class="code-textarea" placeholder="วางโค้ดสำรองข้อมูลที่นี่..."></textarea>
-                <button type="button" class="btn-blue-full" style="min-height: 42px; padding: 10px; font-size: 13px;" onclick="restoreFromToken()">ยืนยันกู้คืนข้อมูลทั้งหมด</button>
-            </div>
-        </section>
+  <!-- ผลลัพธ์ 40 ตัว -->
+  <div class="card">
+    <div class="card-title">
+      <span style="color:#34d399; font-size:1rem;">ชุดเลขแทง 40 ตัว (เน้นเลขผสม 2 เด้ง)</span>
+      <span class="tag tag-green" id="cutSummaryBadge">เหลือแทง 40</span>
     </div>
 
-    <div id="toast-banner" class="toast">คัดลอกเรียบร้อยแล้ว</div>
+    <div class="mix-meter" id="mixMeter"></div>
+    <div class="dist-bar" id="distBar"></div>
 
-    <script>
-        // =========================================================
-        // EMBEDDED CONFIG & CONSTANTS
-        // =========================================================
-        const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbz4GTxUVEUPZjbjM379YttaFc6d8zN4Jvi9HOdJnhlTCUACU7n5dr_tgj9sgUGhJN8kwQ/exec';
-        const STORAGE_KEY = 'hanoi_vip_6rounds_balanced_v8';
-        const TIPSTER_VAULT_KEY = 'hanoi_vip_tipster_vault_v8';
-        const GAS_URL_KEY = 'hanoi_vip_gas_url_v8';
-        const WINDOW_NAME_PREFIX = 'HANOI_VIP_6R_V8::';
+    <div class="grid-40" id="grid40"></div>
 
-        const THAI_MONTHS_FULL = [
-            '', 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
-            'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
-        ];
-        const THAI_MONTHS_SHORT = [
-            '', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
-            'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'
-        ];
-        const MONTH_NAME_TO_NUM = {
-            'มกราคม': 1, 'ม.ค.': 1, 'กุมภาพันธ์': 2, 'ก.พ.': 2, 'มีนาคม': 3, 'มี.ค.': 3,
-            'เมษายน': 4, 'เม.ย.': 4, 'พฤษภาคม': 5, 'พ.ค.': 5, 'มิถุนายน': 6, 'มิ.ย.': 6,
-            'กรกฎาคม': 7, 'ก.ค.': 7, 'สิงหาคม': 8, 'ส.ค.': 8, 'กันยายน': 9, 'ก.ย.': 9,
-            'ตุลาคม': 10, 'ต.ค.': 10, 'พฤศจิกายน': 11, 'พ.ย.': 11, 'ธันวาคม': 12, 'ธ.ค.': 12
-        };
+    <button class="btn btn-green" onclick="copyNumbers('space')">
+      📋 คัดลอกแบบเว้นวรรค (พร้อมวางแทง)
+    </button>
+    <div class="row-actions" style="margin-bottom:10px;">
+      <button class="btn btn-ghost" style="flex:1" onclick="copyNumbers('newline')">คัดลอกขึ้นบรรทัดใหม่</button>
+      <button class="btn btn-ghost" style="flex:1" onclick="copyNumbers('row10')">คัดลอกแถวละ 10 ตัว</button>
+      <button class="btn btn-ghost" onclick="reshuffleBalance()">🔀 สลับชุดเกลี่ย</button>
+    </div>
 
-        // Layer 7: Doubles (10)
-        const DOUBLES_LIST = ['00', '11', '22', '33', '44', '55', '66', '77', '88', '99'];
+    <details>
+      <summary id="detailSummary">ดูรายละเอียดเลขที่ถูกตัดทั้งหมด (60 ตัว)</summary>
+      <div class="cut-list" id="cutDetailList"></div>
+    </details>
+  </div>
+</div>
 
-        // Layer 9: Siblings / Consecutive pairs (20)
-        const SIBLINGS_LIST = [
-            '01', '10', '12', '21', '23', '32', '34', '43',
-            '45', '54', '56', '65', '67', '76', '78', '87',
-            '89', '98', '90', '09'
-        ];
+<div class="toast" id="toast">คัดลอกเรียบร้อย!</div>
 
-        // Layer 10: Pure High-High pairs (12)
-        const HIGH_HIGH_LIST = [
-            '57', '75', '58', '85', '59', '95',
-            '68', '86', '69', '96', '79', '97'
-        ];
+<script>
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbz4GTxUVEUPZjbjM379YttaFc6d8zN4Jvi9HOdJnhlTCUACU7n5dr_tgj9sgUGhJN8kwQ/exec';
+  const STORAGE_KEY = 'hanoi_vip_2deng_v4_state';
 
-        // Preloaded with Dec 4, 2026 VIP result (91 / 42)
-        const DEFAULT_STATE = {
-            mode: 40,
-            vipTop: '91',
-            vipBot: '42',
-            vipDateText: '4 ธันวาคม 2569',
-            specialTop: '',
-            specialBot: '',
-            normalTop: '',
-            normalBot: '',
-            adhocTop: '',
-            adhocBot: '',
-            unionTop: '',
-            unionBot: '',
-            morningTop: '',
-            morningBot: '',
-            morningIncludeReverse: false,
-            cutDoubles: true,
-            tipsterInput: '',
-            tipsterDateKey: '',
-            balanceSeedOffset: 0,
-            lastUpdatedAt: ''
-        };
+  const DRAW_DEFS = [
+    { key: 'vipPrev', label: 'VIP เมื่อวาน', time: 'ฐานชั้นที่ 1 (รอด 99.2%)', group: 'main', defaultMode: 'both' },
+    { key: 'adhoc', label: 'ฮานอยเฉพาะกิจ', time: '16:30 น. (ซ้ำกลับ 0.8%)', group: 'main', defaultMode: 'both' },
+    { key: 'special', label: 'ฮานอยพิเศษ', time: '17:30 น. (รอบหลัก)', group: 'main', defaultMode: 'both' },
+    { key: 'normal', label: 'ฮานอยปกติ', time: '18:30 น. (รอบหลัก)', group: 'main', defaultMode: 'both' },
+    { key: 'redcross', label: 'ฮานอยกาชาด', time: '16:30 น. (ซ้ำตรง 1.6%)', group: 'precise', defaultMode: 'straight' },
+    { key: 'union', label: 'ฮานอยสามัคคี', time: '17:30 น. (ซ้ำตรง 2.4%)', group: 'precise', defaultMode: 'straight' },
+    { key: 'star', label: 'ฮานอยสตาร์', time: '12:30 น. (สำรอง)', group: 'reserve', defaultMode: 'off' },
+    { key: 'morning', label: 'ฮานอยเช้า', time: '08:30 น. (สำรอง)', group: 'reserve', defaultMode: 'off' }
+  ];
 
-        let state = { ...DEFAULT_STATE };
-        let currentFinalNumbers = [];
-        let toastTimeout = null;
+  const SIBLINGS = ['01','10','12','21','23','32','34','43','45','54','56','65','67','76','78','87','89','98','09','90'];
 
-        // =========================================================
-        // SANDBOX-PROOF STORAGE WRAPPERS
-        // =========================================================
-        function safeGetStorage(type, key) {
-            try {
-                return window[type] ? window[type].getItem(key) : null;
-            } catch (e) {
-                return null;
+  function getThaiDateStr(offsetDays = 0) {
+    const months = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Bangkok' }));
+    now.setDate(now.getDate() + offsetDays);
+    return `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear() + 543}`;
+  }
+
+  let state = {
+    savedDate: getThaiDateStr(0),
+    draws: {
+      vipPrev: { top: '91', bot: '42', mode: 'both', date: getThaiDateStr(-1) },
+      adhoc: { top: '', bot: '', mode: 'both', date: '' },
+      special: { top: '', bot: '', mode: 'both', date: '' },
+      normal: { top: '', bot: '', mode: 'both', date: '' },
+      redcross: { top: '', bot: '', mode: 'straight', date: '' },
+      union: { top: '', bot: '', mode: 'straight', date: '' },
+      star: { top: '', bot: '', mode: 'off', date: '' },
+      morning: { top: '', bot: '', mode: 'off', date: '' }
+    },
+    teacherText: '',
+    chkDouble: true,
+    chkSibling: true,
+    seed: 1
+  };
+
+  let currentBetNumbers = [];
+
+  function loadState() {
+    let raw = null;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    if (!raw) { try { raw = sessionStorage.getItem(STORAGE_KEY); } catch (e) {} }
+    if (!raw && window.name && window.name.startsWith('HVIP4:')) {
+      raw = window.name.slice(6);
+    }
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.draws) {
+          state = Object.assign({}, state, parsed);
+          DRAW_DEFS.forEach(d => {
+            if (!state.draws[d.key]) {
+              state.draws[d.key] = { top: '', bot: '', mode: d.defaultMode, date: '' };
             }
+          });
         }
+      } catch (e) {}
+    }
+  }
 
-        function safeSetStorage(type, key, value) {
-            try {
-                if (window[type]) window[type].setItem(key, value);
-            } catch (e) {}
+  function persistState() {
+    const str = JSON.stringify(state);
+    try { localStorage.setItem(STORAGE_KEY, str); } catch (e) {}
+    try { sessionStorage.setItem(STORAGE_KEY, str); } catch (e) {}
+    try { window.name = 'HVIP4:' + str; } catch (e) {}
+    const badge = document.getElementById('saveBadge');
+    if (badge) {
+      badge.textContent = '✓ บันทึกแล้ว';
+      setTimeout(() => { badge.textContent = '💾 บันทึกอัตโนมัติ'; }, 1200);
+    }
+  }
+
+  function cycleMode(key) {
+    const order = ['straight', 'both', 'off'];
+    const cur = state.draws[key].mode;
+    const next = order[(order.indexOf(cur) + 1) % order.length];
+    state.draws[key].mode = next;
+    renderDrawRows();
+    saveAndCalc();
+  }
+
+  function modeLabel(mode) {
+    if (mode === 'both') return 'ตัดตรง+กลับ';
+    if (mode === 'straight') return 'ตัดเฉพาะตรง';
+    return 'ปิดตัด';
+  }
+
+  function renderDrawRows() {
+    const containers = {
+      main: document.getElementById('groupMain'),
+      precise: document.getElementById('groupPrecise'),
+      reserve: document.getElementById('groupReserve')
+    };
+    Object.values(containers).forEach(el => el.innerHTML = '');
+
+    DRAW_DEFS.forEach(def => {
+      const item = state.draws[def.key];
+      const row = document.createElement('div');
+      row.className = 'draw-row';
+      const dateHint = item.date ? ` • ${item.date}` : '';
+      row.innerHTML = `
+        <div class="draw-info">
+          <span class="draw-name">${def.label}</span>
+          <span class="draw-sub">${def.time}${dateHint}</span>
+        </div>
+        <div class="draw-inputs">
+          <input type="text" inputmode="numeric" maxlength="2" class="num-box" placeholder="บน"
+            value="${item.top}" oninput="onNumInput('${def.key}','top',this)" />
+          <input type="text" inputmode="numeric" maxlength="2" class="num-box" placeholder="ล่าง"
+            value="${item.bot}" oninput="onNumInput('${def.key}','bot',this)" />
+          <button type="button" class="mode-pill ${item.mode}" onclick="cycleMode('${def.key}')">
+            ${modeLabel(item.mode)}
+          </button>
+        </div>
+      `;
+      containers[def.group].appendChild(row);
+    });
+  }
+
+  function onNumInput(key, field, el) {
+    el.value = el.value.replace(/\D/g, '').slice(0, 2);
+    state.draws[key][field] = el.value;
+    saveAndCalc();
+  }
+
+  function onTeacherChange() {
+    state.teacherText = document.getElementById('teacherInput').value;
+    saveAndCalc();
+  }
+
+  function insertSpace() {
+    const ta = document.getElementById('teacherInput');
+    ta.value = ta.value.trimEnd() + ' ';
+    ta.focus();
+    onTeacherChange();
+  }
+
+  function keepTeacherToday() {
+    state.savedDate = getThaiDateStr(0);
+    persistState();
+    showToast('ล็อกเลขอาจารย์ไว้ใช้วันนี้แล้ว');
+  }
+
+  function clearTeacher() {
+    document.getElementById('teacherInput').value = '';
+    state.teacherText = '';
+    saveAndCalc();
+  }
+
+  function clearTodayDraws() {
+    DRAW_DEFS.forEach(d => {
+      if (d.key !== 'vipPrev') {
+        state.draws[d.key].top = '';
+        state.draws[d.key].bot = '';
+        state.draws[d.key].date = '';
+      }
+    });
+    renderDrawRows();
+    saveAndCalc();
+    showToast('ล้างผลรอบวันนี้แล้ว');
+  }
+
+  function rev2(n) {
+    return n[1] + n[0];
+  }
+
+  function numType(n) {
+    const d1 = parseInt(n[0], 10);
+    const d2 = parseInt(n[1], 10);
+    const h1 = d1 >= 5;
+    const h2 = d2 >= 5;
+    if (h1 !== h2) return 'mixed'; // สูง-ต่ำ หรือ ต่ำ-สูง (โอกาสออกสูงสุด)
+    if (h1 && h2) return 'hh';     // สูง-สูง
+    return 'll';                   // ต่ำ-ต่ำ
+  }
+
+  function parseTeacherNumbers(txt) {
+    const matches = txt.match(/\d{2}/g) || [];
+    return Array.from(new Set(matches));
+  }
+
+  function seededRandom(seed) {
+    let x = Math.sin(seed * 9999.13) * 10000;
+    return x - Math.floor(x);
+  }
+
+  // เกลี่ยตัดเฉพาะกลุ่มเป้าหมายโดยกระจายตามหลักสิบ (0x-9x)
+  function stratifiedCutFromGroup(pool, candidates, maxToCut, seed) {
+    if (maxToCut <= 0 || candidates.length === 0) return [];
+    const need = Math.min(maxToCut, candidates.length);
+    const buckets = Array.from({ length: 10 }, () => []);
+    candidates.forEach(num => {
+      buckets[parseInt(num[0], 10)].push(num);
+    });
+
+    const cutSet = new Set();
+    let round = 0;
+    while (cutSet.size < need) {
+      const order = [0,1,2,3,4,5,6,7,8,9].sort((a, b) =>
+        seededRandom(seed + round * 19 + a) - seededRandom(seed + round * 19 + b)
+      );
+      let progressed = false;
+      for (const bIdx of order) {
+        if (cutSet.size >= need) break;
+        const avail = buckets[bIdx].filter(n => !cutSet.has(n));
+        if (avail.length > 0) {
+          const pick = Math.floor(seededRandom(seed + cutSet.size * 37 + bIdx) * avail.length);
+          cutSet.add(avail[pick]);
+          progressed = true;
         }
+      }
+      if (!progressed) break;
+      round++;
+    }
+    return Array.from(cutSet);
+  }
 
-        function getGasEndpoint() {
-            const saved = safeGetStorage('localStorage', GAS_URL_KEY);
-            return (saved && saved.trim().startsWith('http')) ? saved.trim() : DEFAULT_GAS_URL;
+  function saveAndCalc() {
+    state.chkDouble = document.getElementById('chkDouble').checked;
+    state.chkSibling = document.getElementById('chkSibling').checked;
+    persistState();
+    calculate();
+  }
+
+  function reshuffleBalance() {
+    state.seed = (state.seed % 997) + 1;
+    saveAndCalc();
+    showToast('สลับชุดเกลี่ยสมดุลใหม่แล้ว');
+  }
+
+  function calculate() {
+    const cutReasons = {};
+    const addCut = (num, reason) => {
+      if (!/^\d{2}$/.test(num)) return;
+      if (!cutReasons[num]) cutReasons[num] = [];
+      if (!cutReasons[num].includes(reason)) cutReasons[num].push(reason);
+    };
+
+    // 1. ตัดจากผลหวยตามโหมดของแต่ละรอบ
+    DRAW_DEFS.forEach(def => {
+      const item = state.draws[def.key];
+      if (item.mode === 'off') return;
+      [item.top, item.bot].forEach(val => {
+        if (/^\d{2}$/.test(val)) {
+          addCut(val, def.label);
+          if (item.mode === 'both') {
+            addCut(rev2(val), def.label + '(กลับ)');
+          }
         }
+      });
+    });
 
-        function saveGasUrl() {
-            const val = (document.getElementById('gas-url-field').value || '').trim();
-            if (!val.startsWith('http')) {
-                showToast('กรุณาวางลิงก์ที่ขึ้นต้นด้วย https://');
-                return;
-            }
-            safeSetStorage('localStorage', GAS_URL_KEY, val);
-            showToast('บันทึกลิงก์ Google Apps Script ใหม่แล้ว');
+    // 2. ตัดเลขเจาะอาจารย์
+    const teacherNums = parseTeacherNumbers(state.teacherText);
+    document.getElementById('teacherCount').textContent = `${teacherNums.length} ตัว`;
+    teacherNums.forEach(n => addCut(n, 'เลขอาจารย์'));
+
+    // 3. ตัดโครงสร้าง (เบิ้ล / พี่น้อง)
+    if (state.chkDouble) {
+      for (let i = 0; i < 10; i++) addCut(`${i}${i}`, 'เลขเบิ้ล');
+    }
+    if (state.chkSibling) {
+      SIBLINGS.forEach(n => addCut(n, 'เลขพี่น้อง'));
+    }
+
+    const all100 = Array.from({ length: 100 }, (_, i) => String(i).padStart(2, '0'));
+    let remaining = all100.filter(n => !cutReasons[n]);
+
+    // 4. ระบบคัดเน้น 2 เด้ง: ตัดส่วนเกินให้เหลือ 40 ตัว โดยสงวน "เลขผสม" ไว้เป็นอันดับแรก
+    if (remaining.length > 40) {
+      const hhList = remaining.filter(n => numType(n) === 'hh');
+      const llList = remaining.filter(n => numType(n) === 'll');
+      const mixedList = remaining.filter(n => numType(n) === 'mixed');
+
+      // ขั้นที่ 1: ตัดกลุ่ม สูง-สูง ก่อน
+      let needToCut = remaining.length - 40;
+      const cutHH = stratifiedCutFromGroup(remaining, hhList, needToCut, state.seed);
+      cutHH.forEach(n => addCut(n, 'สูง-สูง(ชั้น7)'));
+      remaining = remaining.filter(n => !cutReasons[n]);
+
+      // ขั้นที่ 2: ถ้ายังเกิน 40 ตัว ตัดกลุ่ม ต่ำ-ต่ำ (กระจายหลักสิบ)
+      if (remaining.length > 40) {
+        needToCut = remaining.length - 40;
+        const cutLL = stratifiedCutFromGroup(remaining, llList, needToCut, state.seed + 101);
+        cutLL.forEach(n => addCut(n, 'เกลี่ยต่ำ-ต่ำ'));
+        remaining = remaining.filter(n => !cutReasons[n]);
+      }
+
+      // ขั้นที่ 3: ถ้ายังเกิน 40 ตัว ค่อยเกลี่ยตัดจากกลุ่ม เลขผสม (กระจายหลักสิบ)
+      if (remaining.length > 40) {
+        needToCut = remaining.length - 40;
+        const cutMixed = stratifiedCutFromGroup(remaining, mixedList, needToCut, state.seed + 202);
+        cutMixed.forEach(n => addCut(n, 'เกลี่ยเลขผสม'));
+        remaining = remaining.filter(n => !cutReasons[n]);
+      }
+    }
+
+    currentBetNumbers = remaining.sort();
+    const totalCut = 100 - currentBetNumbers.length;
+
+    // สรุปสัดส่วน 2 เด้ง (เลขผสม vs ต่ำ-ต่ำ vs สูง-สูง)
+    let cntMix = 0, cntLL = 0, cntHH = 0;
+    currentBetNumbers.forEach(n => {
+      const t = numType(n);
+      if (t === 'mixed') cntMix++;
+      else if (t === 'll') cntLL++;
+      else cntHH++;
+    });
+
+    document.getElementById('mixMeter').innerHTML = `
+      <div class="mix-pill highlight">เลขผสม (ตัวทำ 2 เด้ง)<br><strong>${cntMix} ตัว</strong></div>
+      <div class="mix-pill">ต่ำ-ต่ำ<br><strong>${cntLL} ตัว</strong></div>
+      <div class="mix-pill">สูง-สูง<br><strong>${cntHH} ตัว</strong></div>
+    `;
+
+    // แถบกระจายหลักสิบ 0x-9x
+    const counts = Array(10).fill(0);
+    currentBetNumbers.forEach(n => counts[parseInt(n[0], 10)]++);
+    document.getElementById('distBar').innerHTML = counts.map((c, idx) =>
+      `<div class="dist-cell">${idx}x<strong>${c}</strong></div>`
+    ).join('');
+
+    // ตารางเลขแทง 40 ตัว
+    document.getElementById('grid40').innerHTML = currentBetNumbers
+      .map(n => `<div class="num-card ${numType(n) === 'mixed' ? 'mixed' : ''}">${n}</div>`)
+      .join('');
+
+    document.getElementById('cutSummaryBadge').textContent = `เหลือแทง ${currentBetNumbers.length} | ตัด ${totalCut}`;
+    document.getElementById('detailSummary').textContent = `ดูรายละเอียดเลขที่ถูกตัดทั้งหมด (${totalCut} ตัว)`;
+
+    const cutSorted = Object.keys(cutReasons).sort();
+    document.getElementById('cutDetailList').innerHTML = cutSorted.length
+      ? cutSorted.map(n => `<strong>${n}</strong> (${cutReasons[n].join(', ')})`).join(' • ')
+      : 'ยังไม่มีเลขที่ถูกตัด';
+  }
+
+  async function fetchResults(ignoreDate) {
+    const btn = document.getElementById('btnFetch');
+    const status = document.getElementById('fetchStatus');
+    btn.disabled = true;
+    btn.textContent = '⏳ กำลังดึงผลทั้ง 8 รอบ...';
+    status.textContent = 'กำลังเชื่อมต่อ ผลหวย.com ผ่าน Google Apps Script...';
+
+    try {
+      const res = await fetch(GAS_URL + '?t=' + Date.now());
+      const json = await res.json();
+      const todayThai = getThaiDateStr(0);
+      const yesterdayThai = getThaiDateStr(-1);
+      const data = json.data || {};
+
+      let updatedTodayCount = 0;
+
+      // VIP เมื่อวาน
+      if (data.vip && data.vip.ok) {
+        const vLatest = data.vip.latest;
+        const vPrev = data.vip.previous;
+        if (ignoreDate) {
+          state.draws.vipPrev.top = vLatest.top2;
+          state.draws.vipPrev.bot = vLatest.bottom2;
+          state.draws.vipPrev.date = vLatest.date;
+        } else if (vLatest.date === yesterdayThai) {
+          state.draws.vipPrev.top = vLatest.top2;
+          state.draws.vipPrev.bot = vLatest.bottom2;
+          state.draws.vipPrev.date = vLatest.date;
+        } else if (vLatest.date === todayThai && vPrev) {
+          state.draws.vipPrev.top = vPrev.top2;
+          state.draws.vipPrev.bot = vPrev.bottom2;
+          state.draws.vipPrev.date = vPrev.date;
         }
+      }
 
-        function resetGasUrl() {
-            safeSetStorage('localStorage', GAS_URL_KEY, DEFAULT_GAS_URL);
-            document.getElementById('gas-url-field').value = DEFAULT_GAS_URL;
-            showToast('คืนค่าลิงก์หลักเรียบร้อยแล้ว');
+      // 7 รอบของวันนี้
+      const todayKeys = ['adhoc', 'special', 'normal', 'redcross', 'union', 'star', 'morning'];
+      todayKeys.forEach(k => {
+        if (data[k] && data[k].ok && data[k].latest) {
+          const row = data[k].latest;
+          if (ignoreDate || row.date === todayThai) {
+            state.draws[k].top = row.top2;
+            state.draws[k].bot = row.bottom2;
+            state.draws[k].date = row.date;
+            updatedTodayCount++;
+          }
         }
-
-        // =========================================================
-        // BANGKOK TIME & THAI DATE MATCHING HELPERS
-        // =========================================================
-        function getBangkokDateInfo(offsetDays = 0) {
-            const now = new Date();
-            const target = new Date(now.getTime() + offsetDays * 86400000);
-            try {
-                const fmt = new Intl.DateTimeFormat('en-CA', {
-                    timeZone: 'Asia/Bangkok',
-                    year: 'numeric',
-                    month: '2-digit',
-                    day: '2-digit',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    hour12: false
-                });
-                const p = {};
-                fmt.formatToParts(target).forEach(part => { p[part.type] = part.value; });
-                const day = parseInt(p.day, 10);
-                const month = parseInt(p.month, 10);
-                const yearBE = parseInt(p.year, 10) + 543;
-                return {
-                    day,
-                    month,
-                    yearBE,
-                    key: `${yearBE}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
-                    fullThai: `${day} ${THAI_MONTHS_FULL[month]} ${yearBE}`,
-                    shortThai: `${day} ${THAI_MONTHS_SHORT[month]} ${String(yearBE).slice(-2)}`,
-                    timeStr: `${p.hour}:${p.minute}:${p.second}`
-                };
-            } catch (e) {
-                const day = target.getDate();
-                const month = target.getMonth() + 1;
-                const yearBE = target.getFullYear() + 543;
-                return {
-                    day,
-                    month,
-                    yearBE,
-                    key: `${yearBE}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
-                    fullThai: `${day} ${THAI_MONTHS_FULL[month]} ${yearBE}`,
-                    shortThai: `${day} ${THAI_MONTHS_SHORT[month]} ${String(yearBE).slice(-2)}`,
-                    timeStr: target.toTimeString().slice(0, 8)
-                };
-            }
-        }
-
-        function parseThaiDateString(dateStr) {
-            if (!dateStr) return null;
-            const m = String(dateStr).match(/(\d{1,2})\s+([ก-๙\.]+)\s+(\d{4})/);
-            if (!m) return null;
-            const day = parseInt(m[1], 10);
-            const month = MONTH_NAME_TO_NUM[m[2].trim()];
-            let yearBE = parseInt(m[3], 10);
-            if (yearBE < 2500) yearBE += 543;
-            if (!month || isNaN(day) || isNaN(yearBE)) return null;
-            return {
-                day,
-                month,
-                yearBE,
-                key: `${yearBE}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
-                fullThai: `${day} ${THAI_MONTHS_FULL[month]} ${yearBE}`
-            };
-        }
-
-        function isSameThaiDate(dateStr, targetInfo) {
-            const parsed = parseThaiDateString(dateStr);
-            if (!parsed || !targetInfo) return false;
-            return parsed.day === targetInfo.day &&
-                   parsed.month === targetInfo.month &&
-                   parsed.yearBE === targetInfo.yearBE;
-        }
-
-        function updateThaiClock() {
-            const info = getBangkokDateInfo(0);
-            const el = document.getElementById('thai-clock-label');
-            if (el) {
-                el.textContent = `วันนี้ ${info.fullThai} • เวลา ${info.timeStr.slice(0, 5)} น. (เวลาไทย)`;
-            }
-        }
-
-        // =========================================================
-        // 4-LAYER PERSISTENCE ENGINE
-        // =========================================================
-        function encodeToken(obj) {
-            try {
-                return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
-            } catch (e) {
-                return '';
-            }
-        }
-
-        function decodeToken(str) {
-            try {
-                const clean = (str || '').trim().replace(/^#?hv6r=/, '');
-                if (!clean) return null;
-                const parsed = JSON.parse(decodeURIComponent(escape(atob(clean))));
-                return (parsed && typeof parsed === 'object') ? parsed : null;
-            } catch (e) {
-                return null;
-            }
-        }
-
-        function saveState() {
-            const nowInfo = getBangkokDateInfo(0);
-            state.lastUpdatedAt = `${nowInfo.shortThai} ${nowInfo.timeStr}`;
-
-            if (state.tipsterInput && state.tipsterInput.trim() && !state.tipsterDateKey) {
-                state.tipsterDateKey = nowInfo.key;
-            }
-
-            const serialized = JSON.stringify(state);
-            const tipsterVault = JSON.stringify({
-                tipsterInput: state.tipsterInput || '',
-                tipsterDateKey: state.tipsterDateKey || ''
-            });
-
-            // 1. localStorage
-            safeSetStorage('localStorage', STORAGE_KEY, serialized);
-            safeSetStorage('localStorage', TIPSTER_VAULT_KEY, tipsterVault);
-
-            // 2. sessionStorage
-            safeSetStorage('sessionStorage', STORAGE_KEY, serialized);
-            safeSetStorage('sessionStorage', TIPSTER_VAULT_KEY, tipsterVault);
-
-            // 3. window.name
-            try {
-                window.name = WINDOW_NAME_PREFIX + serialized;
-            } catch (e) {}
-
-            // 4. URL Hash
-            try {
-                const token = encodeToken(state);
-                if (token && window.history && typeof window.history.replaceState === 'function') {
-                    window.history.replaceState(null, '', '#hv6r=' + token);
-                }
-            } catch (e) {}
-
-            const badge = document.getElementById('save-status-label');
-            if (badge) {
-                badge.textContent = `💾 บันทึกถาวร 4 ชั้นแล้ว (${nowInfo.timeStr})`;
-            }
-        }
-
-        function loadState() {
-            let loaded = null;
-
-            // 1. URL Hash
-            try {
-                if (window.location && window.location.hash && window.location.hash.includes('hv6r=')) {
-                    loaded = decodeToken(window.location.hash.split('hv6r=')[1]);
-                }
-            } catch (e) {}
-
-            // 2. localStorage
-            if (!loaded) {
-                const raw = safeGetStorage('localStorage', STORAGE_KEY);
-                if (raw) {
-                    try { loaded = JSON.parse(raw); } catch (e) {}
-                }
-            }
-
-            // 3. sessionStorage
-            if (!loaded) {
-                const raw = safeGetStorage('sessionStorage', STORAGE_KEY);
-                if (raw) {
-                    try { loaded = JSON.parse(raw); } catch (e) {}
-                }
-            }
-
-            // 4. window.name
-            if (!loaded) {
-                try {
-                    if (window.name && window.name.startsWith(WINDOW_NAME_PREFIX)) {
-                        loaded = JSON.parse(window.name.slice(WINDOW_NAME_PREFIX.length));
-                    }
-                } catch (e) {}
-            }
-
-            state = loaded ? { ...DEFAULT_STATE, ...loaded } : { ...DEFAULT_STATE };
-
-            // Recover tipster from dedicated vault if missing
-            if (!state.tipsterInput || !state.tipsterInput.trim()) {
-                const vaultRaw = safeGetStorage('localStorage', TIPSTER_VAULT_KEY) || safeGetStorage('sessionStorage', TIPSTER_VAULT_KEY);
-                if (vaultRaw) {
-                    try {
-                        const v = JSON.parse(vaultRaw);
-                        if (v && v.tipsterInput && v.tipsterInput.trim()) {
-                            state.tipsterInput = v.tipsterInput;
-                            state.tipsterDateKey = v.tipsterDateKey || '';
-                        }
-                    } catch (e) {}
-                }
-            }
-        }
-
-        function checkNewDayTipsterPrompt() {
-            const banner = document.getElementById('newday-tipster-banner');
-            if (!banner) return;
-            const todayKey = getBangkokDateInfo(0).key;
-            const hasTipster = Boolean(state.tipsterInput && state.tipsterInput.trim());
-
-            if (hasTipster && state.tipsterDateKey && state.tipsterDateKey !== todayKey) {
-                document.getElementById('old-tipster-date').textContent = state.tipsterDateKey;
-                document.getElementById('old-tipster-nums').textContent = state.tipsterInput;
-                banner.classList.remove('hidden');
-            } else {
-                banner.classList.add('hidden');
-            }
-        }
-
-        function clearOldTipsterOnNewDay() {
-            state.tipsterInput = '';
-            state.tipsterDateKey = '';
-            document.getElementById('newday-tipster-banner').classList.add('hidden');
-            syncUiFromState();
-            saveState();
-            recalculateAll();
-            showToast('ล้างเลขอาจารย์เก่าเรียบร้อยแล้ว');
-        }
-
-        function keepOldTipsterToday() {
-            state.tipsterDateKey = getBangkokDateInfo(0).key;
-            document.getElementById('newday-tipster-banner').classList.add('hidden');
-            saveState();
-            showToast('คงเลขอาจารย์เดิมไว้วันนี้แล้ว');
-        }
-
-        // =========================================================
-        // INPUT HELPERS & ONE-HANDED TIPSTER SPACEBAR
-        // =========================================================
-        function clearPairInputs(topId, botId) {
-            state[topId] = '';
-            state[botId] = '';
-            document.getElementById(topId).value = '';
-            document.getElementById(botId).value = '';
-            saveState();
-            recalculateAll();
-        }
-
-        function formatTipsterString(raw) {
-            const digitsOnly = String(raw || '').replace(/\D/g, '');
-            const chunks = [];
-            for (let i = 0; i < digitsOnly.length; i += 2) {
-                chunks.push(digitsOnly.slice(i, i + 2));
-            }
-            const formatted = chunks.join(' ');
-            // Keep trailing space if user explicitly typed/tapped space after an even pair
-            if (/\s$/.test(String(raw || '')) && digitsOnly.length > 0 && digitsOnly.length % 2 === 0) {
-                return formatted + ' ';
-            }
-            return formatted;
-        }
-
-        function insertTipsterSpace() {
-            const input = document.getElementById('tipsterInput');
-            if (!input) return;
-            const formatted = formatTipsterString(input.value);
-            input.value = formatted.endsWith(' ') ? formatted : (formatted ? formatted + ' ' : '');
-            input.focus();
-            state.tipsterInput = input.value;
-            state.tipsterDateKey = input.value.trim() ? getBangkokDateInfo(0).key : '';
-            saveState();
-            recalculateAll();
-        }
-
-        function clearTipsterField() {
-            const input = document.getElementById('tipsterInput');
-            if (!input) return;
-            input.value = '';
-            input.focus();
-            state.tipsterInput = '';
-            state.tipsterDateKey = '';
-            document.getElementById('newday-tipster-banner').classList.add('hidden');
-            saveState();
-            recalculateAll();
-        }
-
-        function expandPairs(topVal, botVal, includeReverse = true) {
-            const set = new Set();
-            [topVal, botVal].forEach(v => {
-                const clean = String(v || '').replace(/\D/g, '');
-                if (clean.length === 2) {
-                    set.add(clean);
-                    if (includeReverse) {
-                        set.add(clean[1] + clean[0]);
-                    }
-                }
-            });
-            return Array.from(set);
-        }
-
-        function expandTipsterTokens(rawStr) {
-            const tokens = String(rawStr || '').match(/\d{2}/g) || [];
-            const set = new Set();
-            tokens.forEach(pair => {
-                set.add(pair);
-                set.add(pair[1] + pair[0]);
-            });
-            return Array.from(set);
-        }
-
-        // =========================================================
-        // STRATIFIED UNIFORM BALANCED SELECTION (00-99, NO TAIL CUT)
-        // =========================================================
-        function getDailySeedNumber() {
-            const today = getBangkokDateInfo(0);
-            const base = (today.yearBE * 10000) + (today.month * 100) + today.day;
-            return base + (state.balanceSeedOffset || 0);
-        }
-
-        function selectStratifiedBalanced(sortedPool, targetCount) {
-            const n = sortedPool.length;
-            if (targetCount <= 0) return { selected: [], trimmed: [...sortedPool] };
-            if (targetCount >= n) return { selected: [...sortedPool], trimmed: [] };
-
-            const seed = getDailySeedNumber();
-            // Deterministic phase offset in [0, 1) so shuffling rotates balanced picks evenly across 0x..9x
-            const phase = ((seed * 9301 + 49297) % 233280) / 233280;
-
-            const selectedIndices = new Set();
-            for (let i = 0; i < targetCount; i++) {
-                const rawIdx = Math.floor(((i + phase) * n) / targetCount);
-                let idx = Math.min(n - 1, Math.max(0, rawIdx));
-                while (selectedIndices.has(idx) && idx + 1 < n) idx++;
-                while (selectedIndices.has(idx) && idx - 1 >= 0) idx--;
-                selectedIndices.add(idx);
-            }
-
-            const selected = [];
-            const trimmed = [];
-            for (let i = 0; i < n; i++) {
-                if (selectedIndices.has(i)) selected.push(sortedPool[i]);
-                else trimmed.push(sortedPool[i]);
-            }
-            return { selected, trimmed };
-        }
-
-        function rotateBalanceSeed() {
-            state.balanceSeedOffset = ((state.balanceSeedOffset || 0) + 1) % 29;
-            saveState();
-            recalculateAll();
-            showToast('สลับชุดเกลี่ยสมดุล 0x–9x เรียบร้อย!');
-        }
-
-        // =========================================================
-        // MODE & TOGGLE HANDLERS
-        // =========================================================
-        function setBetMode(modeNum) {
-            state.mode = modeNum;
-            [40, 50, 60].forEach(m => {
-                const btn = document.getElementById('mode-btn-' + m);
-                if (btn) {
-                    if (m === modeNum) btn.classList.add('active');
-                    else btn.classList.remove('active');
-                }
-            });
-            updateFinanceDisplay();
-            saveState();
-            recalculateAll();
-        }
-
-        function setMorningReverse(includeRev) {
-            state.morningIncludeReverse = Boolean(includeRev);
-            document.getElementById('morning-mode-direct').classList.toggle('active', !state.morningIncludeReverse);
-            document.getElementById('morning-mode-both').classList.toggle('active', state.morningIncludeReverse);
-            saveState();
-            recalculateAll();
-        }
-
-        function setCutDoubles(enabled) {
-            state.cutDoubles = Boolean(enabled);
-            document.getElementById('doubles-on').classList.toggle('active', state.cutDoubles);
-            document.getElementById('doubles-off').classList.toggle('active', !state.cutDoubles);
-            saveState();
-            recalculateAll();
-        }
-
-        function updateFinanceDisplay() {
-            const unit = 20;
-            const rate = 100;
-            const betCount = state.mode || 40;
-            const totalSets = betCount * 2;
-            const capital = totalSets * unit;
-            const hit1 = (unit * rate) - capital;
-            const hit2 = (unit * rate * 2) - capital;
-
-            document.getElementById('fin-label-sets').textContent = `ทุนรวม (${totalSets} ชุด)`;
-            document.getElementById('fin-val-cap').textContent = `${capital.toLocaleString()} บ.`;
-
-            const h1El = document.getElementById('fin-val-hit1');
-            h1El.textContent = `${hit1 >= 0 ? '+' : ''}${hit1.toLocaleString()} บ.`;
-            h1El.style.color = hit1 > 0 ? '#34d399' : (hit1 === 0 ? '#38bdf8' : '#fb7185');
-
-            document.getElementById('fin-val-hit2').textContent = `+${hit2.toLocaleString()} บ.`;
-        }
-
-        // =========================================================
-        // CORE 10-LAYER FILTERING + BALANCED QUOTA ENGINE
-        // =========================================================
-        function recalculateAll() {
-            const targetBetCount = state.mode || 40;
-
-            const l1List = expandPairs(state.vipTop, state.vipBot, true);
-            const l2List = expandPairs(state.specialTop, state.specialBot, true);
-            const l3List = expandPairs(state.normalTop, state.normalBot, true);
-            const l4List = expandPairs(state.adhocTop, state.adhocBot, true);
-            const l5List = expandPairs(state.unionTop, state.unionBot, true);
-            const l6List = expandPairs(state.morningTop, state.morningBot, state.morningIncludeReverse);
-            const l7List = state.cutDoubles ? DOUBLES_LIST : [];
-            const l8List = expandTipsterTokens(state.tipsterInput);
-            const l9List = SIBLINGS_LIST;
-            const l10List = HIGH_HIGH_LIST;
-
-            // Update per-layer input badges
-            document.getElementById('badge-l1').textContent = `${l1List.length} ตัว`;
-            document.getElementById('badge-l2').textContent = `${l2List.length} ตัว`;
-            document.getElementById('badge-l3').textContent = `${l3List.length} ตัว`;
-            document.getElementById('badge-l4').textContent = `${l4List.length} ตัว`;
-            document.getElementById('badge-l5').textContent = `${l5List.length} ตัว`;
-            document.getElementById('badge-l6').textContent = `${l6List.length} ตัว (${state.morningIncludeReverse ? 'ตรง+กลับ' : 'ตรง'})`;
-            document.getElementById('badge-l7').textContent = `${l7List.length} ตัว`;
-            document.getElementById('badge-l8').textContent = `${l8List.length} ตัว`;
-
-            const cutMasterSet = new Set();
-            const layerRecords = [
-                { title: 'ชั้นที่ 1: ฮานอย VIP เมื่อวาน (ตรง+กลับ)', nums: [] },
-                { title: 'ชั้นที่ 2: ฮานอยพิเศษ วันนี้ 17:30 (ตรง+กลับ)', nums: [] },
-                { title: 'ชั้นที่ 3: ฮานอยปกติ วันนี้ 18:30 (ตรง+กลับ)', nums: [] },
-                { title: 'ชั้นที่ 4: ฮานอยเฉพาะกิจ วันนี้ 16:30 (ตรง+กลับ)', nums: [] },
-                { title: 'ชั้นที่ 5: ฮานอยสามัคคี วันนี้ 17:30 (ตรง+กลับ)', nums: [] },
-                { title: `ชั้นที่ 6: ฮานอยเช้า วันนี้ 08:30 (${state.morningIncludeReverse ? 'ตรง+กลับ' : 'เฉพาะตัวตรง'})`, nums: [] },
-                { title: 'ชั้นที่ 7: เลขเบิ้ล (00–99)', nums: [] },
-                { title: 'ชั้นที่ 8: เลขเจาะอาจารย์ / เลขกระแส (ตรง+กลับ)', nums: [] },
-                { title: 'ชั้นที่ 9: เลขพี่น้อง / เรียง', nums: [] },
-                { title: 'ชั้นที่ 10: เลขสูง-สูงแท้ (57–97)', nums: [] }
-            ];
-
-            const allLists = [l1List, l2List, l3List, l4List, l5List, l6List, l7List, l8List, l9List, l10List];
-
-            allLists.forEach((arr, idx) => {
-                arr.forEach(num => {
-                    if (!cutMasterSet.has(num)) {
-                        cutMasterSet.add(num);
-                        layerRecords[idx].nums.push(num);
-                    }
-                });
-            });
-
-            // Collect survivors from 00 to 99
-            const survivors = [];
-            for (let i = 0; i < 100; i++) {
-                const s = String(i).padStart(2, '0');
-                if (!cutMasterSet.has(s)) survivors.push(s);
-            }
-
-            let finalNumbers = [];
-            let balanceLabel = '';
-            let balanceNumbers = [];
-
-            if (survivors.length > targetBetCount) {
-                const { selected, trimmed } = selectStratifiedBalanced(survivors, targetBetCount);
-                finalNumbers = selected;
-                balanceNumbers = trimmed;
-                balanceLabel = `เกลี่ยสมดุล 00–99 (ตัดส่วนเกินแบบกระจายตัว ไม่ตัดหาง)`;
-            } else if (survivors.length < targetBetCount) {
-                finalNumbers = [...survivors];
-                const needed = targetBetCount - finalNumbers.length;
-                // Restore uniformly from Layer 10 (High-High) then Layer 9 (Siblings)
-                const restorePool = [...layerRecords[9].nums, ...layerRecords[8].nums]
-                    .filter(n => !finalNumbers.includes(n))
-                    .sort();
-                const { selected: restored } = selectStratifiedBalanced(restorePool, Math.min(needed, restorePool.length));
-                finalNumbers = [...finalNumbers, ...restored].sort();
-
-                const restoredSet = new Set(restored);
-                layerRecords[9].nums = layerRecords[9].nums.filter(n => !restoredSet.has(n));
-                layerRecords[8].nums = layerRecords[8].nums.filter(n => !restoredSet.has(n));
-
-                balanceLabel = `เกลี่ยคืนสมดุล (ดึงเลขชั้น 10/9 คืนแบบกระจายตัวครบ ${finalNumbers.length} ตัว)`;
-                balanceNumbers = restored;
-            } else {
-                finalNumbers = [...survivors];
-                balanceLabel = 'เกลี่ยสมดุล 00–99 (พอดีโควตา ไม่ต้องตัดส่วนเกิน)';
-                balanceNumbers = [];
-            }
-
-            currentFinalNumbers = finalNumbers;
-            const totalCut = 100 - finalNumbers.length;
-
-            document.getElementById('final-title').textContent = `ชุดเลขแทง ${finalNumbers.length} ตัว`;
-            document.getElementById('final-cut-badge').textContent = `ตัดออก ${totalCut} ตัว`;
-            document.getElementById('accordion-summary-title').textContent = `📊 ดูรายละเอียดเลขที่ถูกตัดทิ้ง 10 ชั้น + เกลี่ยสมดุล (${totalCut} ตัว)`;
-
-            // Update Decade Distribution Bar (0x to 9x)
-            const decadeCounts = Array(10).fill(0);
-            finalNumbers.forEach(num => {
-                const d = parseInt(num[0], 10);
-                if (!isNaN(d)) decadeCounts[d]++;
-            });
-            document.getElementById('decade-summary-bar').innerHTML = decadeCounts.map((cnt, d) => `
-                <div class="decade-cell">
-                    <span class="decade-head">${d}x</span>
-                    <span class="decade-num">${cnt}</span>
-                </div>
-            `).join('');
-
-            // Render 5-Column Grid
-            document.getElementById('bet-numbers-grid').innerHTML = finalNumbers
-                .map(n => `<div class="bet-pill">${n}</div>`)
-                .join('');
-
-            // Render Accordion Layer Breakdown
-            const detailHtml = layerRecords.map(rec => `
-                <div class="layer-box">
-                    <div class="layer-title-row">
-                        <span>${rec.title}</span>
-                        <span style="color: #fda4af;">${rec.nums.length} ตัว</span>
-                    </div>
-                    <div class="layer-nums">${rec.nums.length > 0 ? rec.nums.join(', ') : '— ไม่มีตัวตัดในชั้นนี้ —'}</div>
-                </div>
-            `).join('') + `
-                <div class="layer-box sky">
-                    <div class="layer-title-row">
-                        <span style="color: #38bdf8;">⚖️ ${balanceLabel}</span>
-                        <span style="color: #7dd3fc;">${balanceNumbers.length} ตัว</span>
-                    </div>
-                    <div class="layer-nums sky">${balanceNumbers.length > 0 ? balanceNumbers.join(', ') : '— ไม่มีส่วนเกินที่ต้องเกลี่ย —'}</div>
-                </div>
-            `;
-
-            document.getElementById('layers-detail-body').innerHTML = detailHtml;
-        }
-
-        // =========================================================
-        // SMART DATE-VERIFIED 6-ROUND AUTO FETCH FROM GAS
-        // =========================================================
-        function updateRoundStatusCard(key, isReady, numsDisplay, statusText, isVip = false) {
-            const card = document.getElementById('card-st-' + key);
-            const valEl = document.getElementById('val-st-' + key);
-            const txtEl = document.getElementById('txt-st-' + key);
-            if (!card || !valEl || !txtEl) return;
-
-            card.className = 'round-card' + (isReady ? (isVip ? ' vip-ready' : ' ready') : '');
-            valEl.textContent = numsDisplay;
-            valEl.className = 'round-nums' + (isReady ? (isVip ? ' vip' : '') : ' waiting');
-            txtEl.textContent = statusText;
-            txtEl.className = 'round-status-txt' + (isReady ? ' green' : '');
-        }
-
-        async function fetchSixRounds(isSilentBoot = false, forceLatestAnyDate = false) {
-            const btn = document.getElementById('btn-fetch-all');
-            const btnLabel = document.getElementById('btn-fetch-label');
-            const syncText = document.getElementById('last-sync-text');
-            const url = getGasEndpoint();
-
-            if (btn) btn.disabled = true;
-            if (btnLabel) btnLabel.textContent = 'กำลังดึงผลครบ 6 รอบ...';
-
-            try {
-                const res = await fetch(url, { method: 'GET', cache: 'no-store' });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const payload = await res.json();
-
-                if (!payload || !payload.data) {
-                    throw new Error('รูปแบบ JSON ไม่ถูกต้อง');
-                }
-
-                // Strictly preserve Tipster numbers
-                const preservedTipster = state.tipsterInput;
-                const preservedTipsterDate = state.tipsterDateKey;
-
-                const todayInfo = getBangkokDateInfo(0);
-                const data = payload.data;
-
-                // 1. Handle VIP Yesterday (Smart cutoff: if vip.latest.date is TODAY, use vip.previous; otherwise use vip.latest)
-                if (data.vip && data.vip.ok && data.vip.latest) {
-                    const vipLatest = data.vip.latest;
-                    const vipPrev = data.vip.previous;
-                    let chosenVip = vipLatest;
-
-                    if (!forceLatestAnyDate && isSameThaiDate(vipLatest.date, todayInfo) && vipPrev) {
-                        chosenVip = vipPrev;
-                    }
-
-                    if (chosenVip && chosenVip.top2 && chosenVip.bottom2) {
-                        state.vipTop = chosenVip.top2;
-                        state.vipBot = chosenVip.bottom2;
-                        state.vipDateText = chosenVip.date || '';
-                        updateRoundStatusCard(
-                            'vip',
-                            true,
-                            `${chosenVip.top2} / ${chosenVip.bottom2}`,
-                            `ใช้ผล (${chosenVip.date})`,
-                            true
-                        );
-                    }
-                }
-
-                // 2. Handle 5 Today Draws: morning, adhoc, special, union, normal
-                const intradayMap = [
-                    { key: 'morning', topField: 'morningTop', botField: 'morningBot' },
-                    { key: 'adhoc', topField: 'adhocTop', botField: 'adhocBot' },
-                    { key: 'special', topField: 'specialTop', botField: 'specialBot' },
-                    { key: 'union', topField: 'unionTop', botField: 'unionBot' },
-                    { key: 'normal', topField: 'normalTop', botField: 'normalBot' }
-                ];
-
-                intradayMap.forEach(item => {
-                    const draw = data[item.key];
-                    if (draw && draw.ok && draw.latest) {
-                        const lat = draw.latest;
-                        const matchesToday = isSameThaiDate(lat.date, todayInfo);
-
-                        if (matchesToday || forceLatestAnyDate) {
-                            state[item.topField] = lat.top2 || '';
-                            state[item.botField] = lat.bottom2 || '';
-                            updateRoundStatusCard(
-                                item.key,
-                                true,
-                                `${lat.top2} / ${lat.bottom2}`,
-                                `ออกแล้ว (${lat.date})`
-                            );
-                        } else {
-                            // Not today's draw yet -> do not pollute today's filter with yesterday's result
-                            state[item.topField] = '';
-                            state[item.botField] = '';
-                            updateRoundStatusCard(
-                                item.key,
-                                false,
-                                'รอผลออกวันนี้',
-                                `ล่าสุดเว็บ: ${lat.date}`
-                            );
-                        }
-                    } else {
-                        updateRoundStatusCard(
-                            item.key,
-                            false,
-                            'รอผลออกวันนี้',
-                            'เชื่อมต่อไม่สำเร็จ'
-                        );
-                    }
-                });
-
-                // Restore preserved Tipster numbers
-                state.tipsterInput = preservedTipster;
-                state.tipsterDateKey = preservedTipsterDate;
-
-                if (syncText) {
-                    syncText.textContent = `อัปเดตล่าสุด: ${payload.updatedAt || todayInfo.timeStr} (คงเลขอาจารย์ไว้แล้ว)`;
-                }
-
-                syncUiFromState();
-                saveState();
-                recalculateAll();
-                checkNewDayTipsterPrompt();
-
-                if (!isSilentBoot) {
-                    showToast(forceLatestAnyDate ? 'ดึงผลล่าสุดทั้ง 6 รอบมาทดสอบแล้ว!' : 'อัปเดตผลครบ 6 รอบตามวันที่ไทยเรียบร้อย!');
-                }
-            } catch (err) {
-                if (syncText) {
-                    syncText.textContent = 'ใช้ข้อมูลปัจจุบันในเครื่อง (กดปุ่มด้านบนเพื่อลองดึงใหม่)';
-                }
-                if (!isSilentBoot) {
-                    showToast('ดึงข้อมูลไม่สำเร็จ กรุณาตรวจสอบการ Deploy ของ Script');
-                }
-            } finally {
-                if (btn) btn.disabled = false;
-                if (btnLabel) btnLabel.textContent = 'อัปเดตผลครบ 6 รอบจาก ผลหวย.com อัตโนมัติ';
-            }
-        }
-
-        // =========================================================
-        // CLIPBOARD & BACKUP/RESTORE
-        // =========================================================
-        function copyToClipboardSafe(text, successMsg) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.left = '-9999px';
-            document.body.appendChild(ta);
-            ta.select();
-            ta.setSelectionRange(0, 99999);
-            try {
-                document.execCommand('copy');
-                showToast(successMsg);
-            } catch (e) {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text).then(() => showToast(successMsg));
-                }
-            } finally {
-                document.body.removeChild(ta);
-            }
-        }
-
-        function copyBetList(format) {
-            if (!currentFinalNumbers.length) return;
-            let text = '';
-            let msg = '';
-            if (format === 'space') {
-                text = currentFinalNumbers.join(' ');
-                msg = `คัดลอกแล้ว ${currentFinalNumbers.length} ตัว (เว้นวรรค)`;
-            } else if (format === 'newline') {
-                text = currentFinalNumbers.join('\n');
-                msg = `คัดลอกแล้ว ${currentFinalNumbers.length} ตัว (ขึ้นบรรทัดใหม่)`;
-            } else if (format === 'lines') {
-                const lines = [];
-                for (let i = 0; i < currentFinalNumbers.length; i += 10) {
-                    lines.push(currentFinalNumbers.slice(i, i + 10).join(' '));
-                }
-                text = lines.join('\n');
-                msg = `คัดลอกแล้ว ${currentFinalNumbers.length} ตัว (แถวละ 10 ตัว)`;
-            }
-            copyToClipboardSafe(text, msg);
-        }
-
-        function copyBackupToken() {
-            saveState();
-            const token = encodeToken(state);
-            if (!token) return;
-            copyToClipboardSafe(token, 'คัดลอกโค้ดสำรองข้อมูลเรียบร้อย!');
-        }
-
-        function toggleRestorePanel() {
-            document.getElementById('restore-panel').classList.toggle('hidden');
-        }
-
-        function restoreFromToken() {
-            const raw = document.getElementById('restore-textarea').value;
-            const decoded = decodeToken(raw);
-            if (!decoded) {
-                showToast('โค้ดสำรองข้อมูลไม่ถูกต้อง');
-                return;
-            }
-            state = { ...DEFAULT_STATE, ...decoded };
-            syncUiFromState();
-            setBetMode(state.mode || 40);
-            saveState();
-            recalculateAll();
-            checkNewDayTipsterPrompt();
-            document.getElementById('restore-textarea').value = '';
-            document.getElementById('restore-panel').classList.add('hidden');
-            showToast('กู้คืนข้อมูลทั้งหมดเรียบร้อยแล้ว!');
-        }
-
-        function showToast(msg) {
-            const el = document.getElementById('toast-banner');
-            if (!el) return;
-            el.textContent = msg;
-            el.classList.add('show');
-            if (toastTimeout) clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                el.classList.remove('show');
-            }, 2400);
-        }
-
-        // =========================================================
-        // SYNC UI & INITIALIZATION
-        // =========================================================
-        function syncUiFromState() {
-            const pairFields = [
-                'vipTop', 'vipBot', 'specialTop', 'specialBot', 'normalTop', 'normalBot',
-                'adhocTop', 'adhocBot', 'unionTop', 'unionBot', 'morningTop', 'morningBot'
-            ];
-            pairFields.forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.value = state[id] || '';
-            });
-
-            const tipsterEl = document.getElementById('tipsterInput');
-            if (tipsterEl) tipsterEl.value = state.tipsterInput || '';
-
-            const urlEl = document.getElementById('gas-url-field');
-            if (urlEl) urlEl.value = getGasEndpoint();
-
-            // Sync toggle pills
-            document.getElementById('morning-mode-direct').classList.toggle('active', !state.morningIncludeReverse);
-            document.getElementById('morning-mode-both').classList.toggle('active', Boolean(state.morningIncludeReverse));
-            document.getElementById('doubles-on').classList.toggle('active', Boolean(state.cutDoubles));
-            document.getElementById('doubles-off').classList.toggle('active', !state.cutDoubles);
-
-            // Sync status cards from current state
-            if (state.vipTop || state.vipBot) {
-                updateRoundStatusCard(
-                    'vip',
-                    true,
-                    `${state.vipTop || '--'} / ${state.vipBot || '--'}`,
-                    state.vipDateText ? `ใช้ผล (${state.vipDateText})` : 'พร้อมใช้งาน',
-                    true
-                );
-            }
-
-            const intradaySync = [
-                { key: 'morning', top: state.morningTop, bot: state.morningBot },
-                { key: 'adhoc', top: state.adhocTop, bot: state.adhocBot },
-                { key: 'special', top: state.specialTop, bot: state.specialBot },
-                { key: 'union', top: state.unionTop, bot: state.unionBot },
-                { key: 'normal', top: state.normalTop, bot: state.normalBot }
-            ];
-            intradaySync.forEach(item => {
-                if (item.top || item.bot) {
-                    updateRoundStatusCard(item.key, true, `${item.top || '--'} / ${item.bot || '--'}`, 'มีข้อมูลในช่องแล้ว');
-                } else {
-                    updateRoundStatusCard(item.key, false, 'รอผลออกวันนี้', 'ยังไม่กรอก / รอผล');
-                }
-            });
-        }
-
-        function initApp() {
-            updateThaiClock();
-            setInterval(updateThaiClock, 15000);
-
-            loadState();
-            syncUiFromState();
-            setBetMode(state.mode || 40);
-            checkNewDayTipsterPrompt();
-
-            if (state.lastUpdatedAt) {
-                document.getElementById('save-status-label').textContent = `💾 โหลดข้อมูลล่าสุดแล้ว (${state.lastUpdatedAt})`;
-            }
-
-            // Attach listeners to 2-digit pair boxes (auto-advance from Top -> Bot when 2 digits entered)
-            const pairConfig = [
-                { top: 'vipTop', bot: 'vipBot' },
-                { top: 'specialTop', bot: 'specialBot' },
-                { top: 'normalTop', bot: 'normalBot' },
-                { top: 'adhocTop', bot: 'adhocBot' },
-                { top: 'unionTop', bot: 'unionBot' },
-                { top: 'morningTop', bot: 'morningBot' }
-            ];
-
-            pairConfig.forEach(pair => {
-                const topEl = document.getElementById(pair.top);
-                const botEl = document.getElementById(pair.bot);
-
-                if (topEl) {
-                    topEl.addEventListener('input', (e) => {
-                        const clean = e.target.value.replace(/\D/g, '').slice(0, 2);
-                        e.target.value = clean;
-                        state[pair.top] = clean;
-                        saveState();
-                        recalculateAll();
-                        if (clean.length === 2 && botEl) {
-                            botEl.focus();
-                        }
-                    });
-                }
-
-                if (botEl) {
-                    botEl.addEventListener('input', (e) => {
-                        const clean = e.target.value.replace(/\D/g, '').slice(0, 2);
-                        e.target.value = clean;
-                        state[pair.bot] = clean;
-                        saveState();
-                        recalculateAll();
-                    });
-                }
-            });
-
-            // Tipster input auto-pair formatting
-            const tipsterEl = document.getElementById('tipsterInput');
-            if (tipsterEl) {
-                tipsterEl.addEventListener('input', (e) => {
-                    const formatted = formatTipsterString(e.target.value);
-                    if (e.target.value !== formatted) {
-                        e.target.value = formatted;
-                    }
-                    state.tipsterInput = formatted;
-                    state.tipsterDateKey = formatted.trim() ? getBangkokDateInfo(0).key : '';
-                    document.getElementById('newday-tipster-banner').classList.add('hidden');
-                    saveState();
-                    recalculateAll();
-                });
-            }
-
-            window.addEventListener('pagehide', saveState);
-            document.addEventListener('visibilitychange', () => {
-                if (document.visibilityState === 'hidden') saveState();
-            });
-
-            // Auto-fetch 6 rounds silently on boot (respects Thai date & preserves tipster numbers)
-            fetchSixRounds(true, false);
-        }
-
-        window.addEventListener('DOMContentLoaded', initApp);
-    </script>
+      });
+
+      renderDrawRows();
+      saveAndCalc();
+      status.textContent = `อัปเดตสำเร็จ (${json.updatedAt || 'เมื่อสักครู่'}) • พบผลของวันนี้ ${updatedTodayCount}/7 รอบ`;
+      showToast(`อัปเดตผลแล้ว (${updatedTodayCount} รอบวันนี้)`);
+    } catch (err) {
+      status.textContent = 'ดึงข้อมูลไม่สำเร็จ: ตรวจสอบการ Deploy Google Apps Script หรืออินเทอร์เน็ต';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '🔄 อัปเดตผล 8 รอบจาก ผลหวย.com อัตโนมัติ';
+    }
+  }
+
+  function copyNumbers(format) {
+    if (!currentBetNumbers.length) return;
+    let text = '';
+    if (format === 'space') {
+      text = currentBetNumbers.join(' ');
+    } else if (format === 'newline') {
+      text = currentBetNumbers.join('\n');
+    } else if (format === 'row10') {
+      const lines = [];
+      for (let i = 0; i < currentBetNumbers.length; i += 10) {
+        lines.push(currentBetNumbers.slice(i, i + 10).join(' '));
+      }
+      text = lines.join('\n');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(`คัดลอก ${currentBetNumbers.length} ตัวแล้ว!`));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(`คัดลอก ${currentBetNumbers.length} ตัวแล้ว!`);
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  // เริ่มทำงาน
+  loadState();
+  document.getElementById('todayLabel').textContent = `งวดวันที่ ${getThaiDateStr(0)}`;
+  document.getElementById('teacherInput').value = state.teacherText || '';
+  document.getElementById('chkDouble').checked = state.chkDouble;
+  document.getElementById('chkSibling').checked = state.chkSibling;
+  renderDrawRows();
+  calculate();
+</script>
 </body>
 </html>
