@@ -32,316 +32,93 @@
       line-height: 1.45;
     }
     .container { max-width: 540px; margin: 0 auto; }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
     .title { font-size: 1.12rem; font-weight: 700; margin: 0; color: #fff; }
     .subtitle { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
     .badge-save {
-      font-size: 0.72rem;
-      background: var(--green-bg);
-      color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      padding: 4px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
+      font-size: 0.72rem; background: var(--green-bg); color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.35); padding: 4px 8px; border-radius: 999px; white-space: nowrap;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .card-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin: 0 0 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .tag {
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-weight: 600;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .card-title { font-size: 0.92rem; font-weight: 700; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tag { font-size: 0.72rem; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
     .tag-blue { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
     .tag-amber { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
     .tag-green { background: rgba(16, 185, 129, 0.18); color: #34d399; }
     .tag-gray { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.15s, transform 0.08s;
-      color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 10px; padding: 11px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; color: #fff;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--primary); width: 100%; }
     .btn-primary:disabled { opacity: 0.6; cursor: wait; }
     .btn-green { background: var(--green); width: 100%; color: #052e16; font-weight: 700; }
-    .btn-ghost {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-      padding: 7px 10px;
-      font-size: 0.78rem;
-    }
-    .btn-danger {
-      background: var(--red-bg);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-      padding: 7px 10px;
-      font-size: 0.78rem;
-    }
+    .btn-ghost { background: #0f172a; border: 1px solid var(--border); color: #e2e8f0; padding: 7px 10px; font-size: 0.78rem; }
+    .btn-danger { background: var(--red-bg); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; padding: 7px 10px; font-size: 0.78rem; }
     .row-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .status-bar {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 8px;
-      background: var(--card-soft);
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(51, 65, 85, 0.6);
+      font-size: 0.78rem; color: var(--muted); margin-top: 8px; background: var(--card-soft);
+      padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(51, 65, 85, 0.6);
     }
-    .draw-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
-    }
+    .draw-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(51, 65, 85, 0.55); }
     .draw-row:last-child { border-bottom: none; padding-bottom: 0; }
     .draw-info { display: flex; flex-direction: column; }
     .draw-name { font-size: 0.88rem; font-weight: 600; color: #f1f5f9; }
     .draw-sub { font-size: 0.72rem; color: var(--muted); }
     .draw-inputs { display: flex; align-items: center; gap: 6px; }
-    input[type="text"], textarea {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      color: #fff;
-      border-radius: 8px;
-      font-family: inherit;
-    }
-    .num-box {
-      width: 48px;
-      height: 36px;
-      text-align: center;
-      font-size: 0.98rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-    .num-box:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
+    input[type="text"], textarea { background: #0f172a; border: 1px solid var(--border); color: #fff; border-radius: 8px; font-family: inherit; }
+    .num-box { width: 48px; height: 36px; text-align: center; font-size: 0.98rem; font-weight: 700; letter-spacing: 1px; }
+    .num-box:focus, textarea:focus { outline: none; border-color: var(--primary); }
     .mode-pill {
-      font-size: 0.72rem;
-      padding: 5px 8px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: #93c5fd;
-      cursor: pointer;
-      white-space: nowrap;
-      font-weight: 600;
+      font-size: 0.72rem; padding: 5px 8px; border-radius: 7px; border: 1px solid var(--border);
+      background: #0f172a; color: #93c5fd; cursor: pointer; white-space: nowrap; font-weight: 600;
     }
     .mode-pill.off { color: #64748b; border-color: #1e293b; text-decoration: line-through; }
     .mode-pill.both { color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
-    textarea {
-      width: 100%;
-      min-height: 64px;
-      padding: 10px;
-      font-size: 0.95rem;
-      resize: vertical;
+    .mode-pill.smart { color: #34d399; border-color: rgba(16, 185, 129, 0.45); }
+    textarea { width: 100%; min-height: 62px; padding: 10px; font-size: 0.95rem; resize: vertical; }
+    .struct-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #0f172a; border: 1px solid var(--border); padding: 8px 10px; border-radius: 9px; font-size: 0.82rem; margin-top: 8px;
     }
-    .toggle-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .toggle-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      padding: 8px 10px;
-      border-radius: 9px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .mix-meter {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 8px;
-      font-size: 0.74rem;
-    }
-    .mix-pill {
-      flex: 1;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 8px;
-      text-align: center;
-      color: var(--muted);
-    }
+    .mix-meter { display: flex; gap: 6px; margin-bottom: 8px; font-size: 0.74rem; }
+    .mix-pill { flex: 1; background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; text-align: center; color: var(--muted); }
     .mix-pill strong { color: #f8fafc; font-size: 0.84rem; }
     .mix-pill.highlight { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.08); }
     .mix-pill.highlight strong { color: #34d399; }
-    .dist-bar {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-    .dist-cell {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 2px;
-      text-align: center;
-      font-size: 0.68rem;
-      color: var(--muted);
-    }
+    .dist-bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 10px; }
+    .dist-cell { background: #0f172a; border: 1px solid var(--border); border-radius: 6px; padding: 4px 2px; text-align: center; font-size: 0.68rem; color: var(--muted); }
     .dist-cell strong { display: block; color: #34d399; font-size: 0.8rem; }
-    .grid-40 {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-      margin: 12px 0;
-    }
+    .grid-40 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 12px 0; }
     .num-card {
-      background: #0f172a;
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #ecfdf5;
-      border-radius: 9px;
-      padding: 9px 0;
-      text-align: center;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      background: #0f172a; border: 1px solid rgba(16, 185, 129, 0.45); color: #ecfdf5;
+      border-radius: 9px; padding: 9px 0; text-align: center; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.5px;
     }
-    .num-card.mixed {
-      border-color: rgba(52, 211, 153, 0.75);
-      background: linear-gradient(180deg, #0f172a 0%, #0d2622 100%);
-    }
-
-    details.cut-details {
-      background: #0b1220;
-      border: 1px solid #263449;
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 6px;
-    }
+    .num-card.mixed { border-color: rgba(52, 211, 153, 0.75); background: linear-gradient(180deg, #0f172a 0%, #0d2622 100%); }
+    details.cut-details { background: #0b1220; border: 1px solid #263449; border-radius: 12px; padding: 12px; margin-top: 6px; }
     details.cut-details summary {
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: #f8fafc;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      cursor: pointer; font-weight: 700; font-size: 0.88rem; color: #f8fafc; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
     }
     details.cut-details summary::-webkit-details-marker { display: none; }
-    details.cut-details summary::after {
-      content: '▼';
-      font-size: 0.75rem;
-      color: #cbd5e1;
-      transition: transform 0.2s;
-    }
-    details.cut-details[open] summary::after {
-      transform: rotate(180deg);
-    }
-    .tier-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .tier-card {
-      background: #131c2e;
-      border: 1px solid #253349;
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-    .tier-card.balance {
-      border-color: rgba(59, 130, 246, 0.55);
-      background: #111c33;
-    }
-    .tier-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 5px;
-    }
-    .tier-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #f1f5f9;
-    }
-    .tier-card.balance .tier-title {
-      color: #60a5fa;
-    }
-    .tier-count {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #f87171;
-      white-space: nowrap;
-    }
-    .tier-card.balance .tier-count {
-      color: #60a5fa;
-    }
-    .tier-nums {
-      font-size: 0.84rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      color: #fca5a5;
-      letter-spacing: 0.3px;
-      line-height: 1.5;
-      word-break: break-word;
-    }
-    .tier-card.balance .tier-nums {
-      color: #93c5fd;
-    }
-    .tier-empty {
-      font-size: 0.8rem;
-      color: #64748b;
-    }
-
+    details.cut-details summary::after { content: '▼'; font-size: 0.75rem; color: #cbd5e1; transition: transform 0.2s; }
+    details.cut-details[open] summary::after { transform: rotate(180deg); }
+    .tier-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .tier-card { background: #131c2e; border: 1px solid #253349; border-radius: 10px; padding: 10px 12px; }
+    .tier-card.balance { border-color: rgba(59, 130, 246, 0.55); background: #111c33; }
+    .tier-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .tier-title { font-size: 0.84rem; font-weight: 700; color: #f1f5f9; }
+    .tier-card.balance .tier-title { color: #60a5fa; }
+    .tier-count { font-size: 0.84rem; font-weight: 700; color: #f87171; white-space: nowrap; }
+    .tier-card.balance .tier-count { color: #60a5fa; }
+    .tier-nums { font-size: 0.84rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #fca5a5; letter-spacing: 0.3px; line-height: 1.5; word-break: break-word; }
+    .tier-card.balance .tier-nums { color: #93c5fd; }
+    .tier-empty { font-size: 0.8rem; color: #64748b; }
     .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #10b981;
-      color: #052e16;
-      font-weight: 700;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 99;
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #10b981; color: #052e16;
+      font-weight: 700; padding: 9px 18px; border-radius: 999px; font-size: 0.85rem; box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -365,10 +142,10 @@
       <button class="btn btn-ghost" style="flex:1" onclick="fetchResults(true)">ดึงผลล่าสุด (ข้ามเช็กวันที่)</button>
       <button class="btn btn-danger" onclick="clearTodayDraws()">ล้างผลวันนี้</button>
     </div>
-    <div class="status-bar" id="fetchStatus">พร้อมดึงข้อมูล • คุ้มครองเลขผสม &amp; ตัดตรงกลุ่มเสริมตามสถิติ 127 งวด</div>
+    <div class="status-bar" id="fetchStatus">พร้อมดึงข้อมูล • ตัดผลหวย + เลขอาจารย์ก่อน แล้วค่อยตัดพี่น้องเท่าที่จำเป็น</div>
   </div>
 
-  <!-- กลุ่มที่ 1: กลุ่มหลัก (ตัดตรง + กลับ) -->
+  <!-- กลุ่มที่ 1 -->
   <div class="card">
     <div class="card-title">
       <span>1. กลุ่มหลัก (ตัดตรง + กลับ)</span>
@@ -377,7 +154,7 @@
     <div id="groupMain"></div>
   </div>
 
-  <!-- กลุ่มที่ 2: กลุ่มเสริมแม่นตรง (ตัดเฉพาะตัวตรง) -->
+  <!-- กลุ่มที่ 2 -->
   <div class="card">
     <div class="card-title">
       <span>2. กลุ่มเสริมแม่นตรง (เซฟตัวกลับ)</span>
@@ -386,7 +163,7 @@
     <div id="groupPrecise"></div>
   </div>
 
-  <!-- กลุ่มที่ 3: กลุ่มสำรอง -->
+  <!-- กลุ่มที่ 3 -->
   <div class="card">
     <div class="card-title">
       <span>3. กลุ่มสำรอง (เปิดเฉพาะวันขาดเลข)</span>
@@ -399,23 +176,25 @@
   <div class="card">
     <div class="card-title">
       <span>4. เลขเจาะอาจารย์ &amp; ตัวตัดโครงสร้าง</span>
-      <span class="tag tag-blue" id="teacherCount">0 ตัว</span>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span class="tag tag-blue" id="teacherCount">0 ตัว</span>
+        <button type="button" class="mode-pill both" id="btnTeacherMode" onclick="cycleTeacherMode()">ตัดตรง+กลับ</button>
+      </div>
     </div>
-    <textarea id="teacherInput" placeholder="พิมพ์เลขอาจารย์ เช่น 06 84 01 03 07 41 (ระบบบันทึกให้อัตโนมัติ)" oninput="onTeacherChange()"></textarea>
+    <textarea id="teacherInput" placeholder="พิมพ์เลขอาจารย์ เช่น 06 84 01 03 07 41 (ตัดทั้งตรงและกลับให้อัตโนมัติ)" oninput="onTeacherChange()"></textarea>
     <div class="row-actions">
       <button class="btn btn-ghost" onclick="insertSpace()">␣ เว้นวรรค</button>
       <button class="btn btn-ghost" onclick="keepTeacherToday()">📌 คงเลขเดิมไว้วันนี้</button>
       <button class="btn btn-danger" onclick="clearTeacher()">ล้างเลขอาจารย์</button>
     </div>
-    <div class="toggle-grid">
-      <label class="toggle-item">
-        <span>ตัดเลขเบิ้ล (00-99)</span>
-        <input type="checkbox" id="chkDouble" checked onchange="saveAndCalc()" />
-      </label>
-      <label class="toggle-item">
-        <span>ตัดเลขพี่น้อง (01,10..)</span>
-        <input type="checkbox" id="chkSibling" checked onchange="saveAndCalc()" />
-      </label>
+
+    <div class="struct-row">
+      <span>ตัดเลขเบิ้ล (00–99)</span>
+      <input type="checkbox" id="chkDouble" checked onchange="saveAndCalc()" />
+    </div>
+    <div class="struct-row">
+      <span>เลขพี่น้อง (01,10..) • ปกป้องคู่ผสม 45/54/56/65</span>
+      <button type="button" class="mode-pill smart" id="btnSiblingMode" onclick="cycleSiblingMode()">ตัดเท่าที่จำเป็น</button>
     </div>
   </div>
 
@@ -451,7 +230,7 @@
 
 <script>
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbz4GTxUVEUPZjbjM379YttaFc6d8zN4Jvi9HOdJnhlTCUACU7n5dr_tgj9sgUGhJN8kwQ/exec';
-  const STORAGE_KEY = 'hanoi_vip_2deng_v5_state';
+  const STORAGE_KEY = 'hanoi_vip_2deng_v6_state';
 
   const DRAW_DEFS = [
     { key: 'vipPrev', label: 'VIP เมื่อวาน', time: 'ฐานชั้นที่ 1 (รอด 99.2%)', group: 'main', defaultMode: 'both' },
@@ -475,7 +254,9 @@
     { key: 'morning', title: 'ชั้นที่ 8: ฮานอยเช้า วันนี้ 08:30' }
   ];
 
-  const SIBLINGS = ['01','10','12','21','23','32','34','43','45','54','56','65','67','76','78','87','89','98','09','90'];
+  // แยกพี่น้องกลุ่มนอก (ต่ำ-ต่ำ / สูง-สูง) กับคู่กลาง (เลขผสม 45, 54, 56, 65)
+  const SIBLINGS_OUTER = ['01','10','12','21','23','32','34','43','67','76','78','87','89','98','09','90'];
+  const SIBLINGS_MIXED = ['45','54','56','65'];
 
   function getThaiDateStr(offsetDays = 0) {
     const months = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
@@ -497,8 +278,9 @@
       morning: { top: '', bot: '', mode: 'off', date: '' }
     },
     teacherText: '',
+    teacherMode: 'both',    // 'both' | 'straight' | 'off'
     chkDouble: true,
-    chkSibling: true,
+    siblingMode: 'smart',   // 'smart' (ตัดเท่าที่จำเป็น) | 'all' (ตัดทั้งหมด) | 'off' (ปิดตัด)
     seed: 1
   };
 
@@ -508,7 +290,7 @@
     let raw = null;
     try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
     if (!raw) { try { raw = sessionStorage.getItem(STORAGE_KEY); } catch (e) {} }
-    if (!raw && window.name && window.name.startsWith('HVIP5:')) {
+    if (!raw && window.name && window.name.startsWith('HVIP6:')) {
       raw = window.name.slice(6);
     }
     if (raw) {
@@ -517,9 +299,7 @@
         if (parsed && parsed.draws) {
           state = Object.assign({}, state, parsed);
           DRAW_DEFS.forEach(d => {
-            if (!state.draws[d.key]) {
-              state.draws[d.key] = { top: '', bot: '', mode: d.defaultMode, date: '' };
-            }
+            if (!state.draws[d.key]) state.draws[d.key] = { top: '', bot: '', mode: d.defaultMode, date: '' };
           });
         }
       } catch (e) {}
@@ -530,7 +310,7 @@
     const str = JSON.stringify(state);
     try { localStorage.setItem(STORAGE_KEY, str); } catch (e) {}
     try { sessionStorage.setItem(STORAGE_KEY, str); } catch (e) {}
-    try { window.name = 'HVIP5:' + str; } catch (e) {}
+    try { window.name = 'HVIP6:' + str; } catch (e) {}
     const badge = document.getElementById('saveBadge');
     if (badge) {
       badge.textContent = '✓ บันทึกแล้ว';
@@ -541,9 +321,22 @@
   function cycleMode(key) {
     const order = ['straight', 'both', 'off'];
     const cur = state.draws[key].mode;
-    const next = order[(order.indexOf(cur) + 1) % order.length];
-    state.draws[key].mode = next;
+    state.draws[key].mode = order[(order.indexOf(cur) + 1) % order.length];
     renderDrawRows();
+    saveAndCalc();
+  }
+
+  function cycleTeacherMode() {
+    const order = ['both', 'straight', 'off'];
+    state.teacherMode = order[(order.indexOf(state.teacherMode) + 1) % order.length];
+    updateControlPills();
+    saveAndCalc();
+  }
+
+  function cycleSiblingMode() {
+    const order = ['smart', 'all', 'off'];
+    state.siblingMode = order[(order.indexOf(state.siblingMode) + 1) % order.length];
+    updateControlPills();
     saveAndCalc();
   }
 
@@ -557,6 +350,24 @@
     if (mode === 'both') return '(ตรง+กลับ)';
     if (mode === 'straight') return '(เฉพาะตัวตรง)';
     return '(ปิดตัด)';
+  }
+
+  function updateControlPills() {
+    const tBtn = document.getElementById('btnTeacherMode');
+    tBtn.className = `mode-pill ${state.teacherMode}`;
+    tBtn.textContent = modeLabel(state.teacherMode);
+
+    const sBtn = document.getElementById('btnSiblingMode');
+    if (state.siblingMode === 'smart') {
+      sBtn.className = 'mode-pill smart';
+      sBtn.textContent = 'ตัดเท่าที่จำเป็น';
+    } else if (state.siblingMode === 'all') {
+      sBtn.className = 'mode-pill both';
+      sBtn.textContent = 'ตัดทั้งหมด 20 ตัว';
+    } else {
+      sBtn.className = 'mode-pill off';
+      sBtn.textContent = 'ปิดตัด';
+    }
   }
 
   function renderDrawRows() {
@@ -634,9 +445,7 @@
     showToast('ล้างผลรอบวันนี้แล้ว');
   }
 
-  function rev2(n) {
-    return n[1] + n[0];
-  }
+  function rev2(n) { return n[1] + n[0]; }
 
   function numType(n) {
     const d1 = parseInt(n[0], 10);
@@ -690,7 +499,6 @@
 
   function saveAndCalc() {
     state.chkDouble = document.getElementById('chkDouble').checked;
-    state.chkSibling = document.getElementById('chkSibling').checked;
     persistState();
     calculate();
   }
@@ -716,6 +524,7 @@
       return uniqueNew;
     };
 
+    // ชั้นที่ 1 - 8: ผลหวยฮานอยรอบต่างๆ
     LAYER_ORDER.forEach(layer => {
       const item = state.draws[layer.key];
       let rawList = [];
@@ -727,14 +536,14 @@
           }
         });
       }
-      const claimed = claimNumbers(rawList);
       tierCards.push({
         title: `${layer.title} ${modeTagText(item.mode)}`,
-        nums: claimed,
+        nums: claimNumbers(rawList),
         isBalance: false
       });
     });
 
+    // ชั้นที่ 9: เลขเบิ้ล (00-99)
     let doubleRaw = [];
     if (state.chkDouble) {
       for (let i = 0; i < 10; i++) doubleRaw.push(`${i}${i}`);
@@ -745,24 +554,60 @@
       isBalance: false
     });
 
-    const teacherNums = parseTeacherNumbers(state.teacherText);
-    document.getElementById('teacherCount').textContent = `${teacherNums.length} ตัว`;
+    // ชั้นที่ 10: เลขเจาะอาจารย์ (ค่าเริ่มต้น: ตรง+กลับ)
+    const teacherBase = parseTeacherNumbers(state.teacherText);
+    document.getElementById('teacherCount').textContent = `${teacherBase.length} ตัว`;
+    let teacherExpanded = [];
+    if (state.teacherMode !== 'off') {
+      teacherBase.forEach(n => {
+        teacherExpanded.push(n);
+        if (state.teacherMode === 'both') teacherExpanded.push(rev2(n));
+      });
+    }
     tierCards.push({
-      title: 'ชั้นที่ 10: เลขเจาะอาจารย์ / เลขกระแส (เฉพาะตัวตรง)',
-      nums: claimNumbers(teacherNums),
+      title: `ชั้นที่ 10: เลขเจาะอาจารย์ / เลขกระแส ${modeTagText(state.teacherMode)}`,
+      nums: claimNumbers(teacherExpanded),
       isBalance: false
     });
 
-    const siblingRaw = state.chkSibling ? [...SIBLINGS] : [];
-    tierCards.push({
-      title: 'ชั้นที่ 11: เลขพี่น้อง / เรียง',
-      nums: claimNumbers(siblingRaw),
-      isBalance: false
-    });
-
+    // ชั้นที่ 11: เลขพี่น้อง / เรียง (ตัดหลังจากผลหวยและเลขอาจารย์ทั้งหมด)
     const all100 = Array.from({ length: 100 }, (_, i) => String(i).padStart(2, '0'));
     let remaining = all100.filter(n => !cutSet.has(n));
+    let siblingClaimed = [];
+    let siblingLabel = 'ชั้นที่ 11: เลขพี่น้อง / เรียง';
 
+    if (state.siblingMode === 'all') {
+      siblingLabel += ' (ตัดทั้งหมด)';
+      siblingClaimed = claimNumbers([...SIBLINGS_OUTER, ...SIBLINGS_MIXED]);
+    } else if (state.siblingMode === 'smart') {
+      siblingLabel += ' (ตัดเท่าที่จำเป็น)';
+      const needToCut = Math.max(0, remaining.length - 40);
+      if (needToCut > 0) {
+        const availOuter = SIBLINGS_OUTER.filter(n => !cutSet.has(n));
+        const pickOuter = stratifiedCutFromGroup(availOuter, needToCut, state.seed + 55);
+        siblingClaimed.push(...claimNumbers(pickOuter));
+        remaining = all100.filter(n => !cutSet.has(n));
+      }
+      const stillNeed = Math.max(0, remaining.length - 40);
+      if (stillNeed > 0) {
+        const availMixed = SIBLINGS_MIXED.filter(n => !cutSet.has(n));
+        const pickMixed = stratifiedCutFromGroup(availMixed, stillNeed, state.seed + 77);
+        siblingClaimed.push(...claimNumbers(pickMixed));
+      }
+      siblingClaimed.sort();
+    } else {
+      siblingLabel += ' (ปิดตัด)';
+    }
+
+    tierCards.push({
+      title: siblingLabel,
+      nums: siblingClaimed,
+      isBalance: false
+    });
+
+    remaining = all100.filter(n => !cutSet.has(n));
+
+    // ชั้นที่ 12: เลขสูง-สูงแท้ (ทำงานเฉพาะเมื่อยอดตัดยังไม่ถึง 60 ตัว)
     let hhClaimed = [];
     if (remaining.length > 40) {
       const hhList = remaining.filter(n => numType(n) === 'hh');
@@ -777,6 +622,7 @@
       isBalance: false
     });
 
+    // ชั้นสุดท้าย: เกลี่ยสมดุล 00-99
     let balanceClaimed = [];
     if (remaining.length > 40) {
       const llList = remaining.filter(n => numType(n) === 'll');
@@ -856,7 +702,6 @@
       const todayThai = getThaiDateStr(0);
       const yesterdayThai = getThaiDateStr(-1);
       const data = json.data || {};
-
       let updatedTodayCount = 0;
 
       if (data.vip && data.vip.ok) {
@@ -905,15 +750,11 @@
   function copyNumbers(format) {
     if (!currentBetNumbers.length) return;
     let text = '';
-    if (format === 'space') {
-      text = currentBetNumbers.join(' ');
-    } else if (format === 'newline') {
-      text = currentBetNumbers.join('\n');
-    } else if (format === 'row10') {
+    if (format === 'space') text = currentBetNumbers.join(' ');
+    else if (format === 'newline') text = currentBetNumbers.join('\n');
+    else if (format === 'row10') {
       const lines = [];
-      for (let i = 0; i < currentBetNumbers.length; i += 10) {
-        lines.push(currentBetNumbers.slice(i, i + 10).join(' '));
-      }
+      for (let i = 0; i < currentBetNumbers.length; i += 10) lines.push(currentBetNumbers.slice(i, i + 10).join(' '));
       text = lines.join('\n');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -940,7 +781,7 @@
   document.getElementById('todayLabel').textContent = `งวดวันที่ ${getThaiDateStr(0)}`;
   document.getElementById('teacherInput').value = state.teacherText || '';
   document.getElementById('chkDouble').checked = state.chkDouble;
-  document.getElementById('chkSibling').checked = state.chkSibling;
+  updateControlPills();
   renderDrawRows();
   calculate();
 </script>
