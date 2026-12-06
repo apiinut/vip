@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0f172a" />
-  <title>ตัดเลขดับ ฮานอย VIP (สูตร 2 เด้ง v8)</title>
+  <title>ตัดเลขดับ ฮานอย VIP (สูตร 2 เด้ง v9)</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -138,6 +138,11 @@
       padding: 7px 10px;
       font-size: 0.78rem;
     }
+    .btn-ghost.active-tab {
+      border-color: rgba(52, 211, 153, 0.7);
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
     .btn-danger {
       background: var(--red-bg);
       border: 1px solid rgba(239, 68, 68, 0.35);
@@ -180,11 +185,6 @@
       background: rgba(239, 68, 68, 0.16);
       border: 1px solid rgba(248, 113, 113, 0.45);
       color: #fca5a5;
-    }
-    .backtest-box.pending {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      color: var(--muted);
     }
     .draw-row {
       display: grid;
@@ -280,7 +280,106 @@
       color: var(--muted);
     }
     .dist-cell strong { display: block; color: #34d399; font-size: 0.8rem; }
-    .grid-40 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 12px 0; }
+
+    /* แถบควบคุมผังตารางแทง */
+    .board-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin: 10px 0 8px;
+      flex-wrap: wrap;
+    }
+    .view-tabs {
+      display: flex;
+      gap: 5px;
+    }
+    .tick-status {
+      font-size: 0.76rem;
+      color: #fbbf24;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    /* ผังตาราง 6 คอลัมน์ 00-99 เหมือนหน้าเว็บแทงหวย */
+    .bet-board-wrap {
+      background: #0b1220;
+      border: 1px solid #2a3950;
+      border-radius: 12px;
+      padding: 10px 8px;
+      margin-bottom: 12px;
+    }
+    .bet-row-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .bet-row-last4 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 0;
+    }
+    .bet-cell {
+      height: 38px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      user-select: none;
+      position: relative;
+      transition: transform 0.08s, background 0.15s, border-color 0.15s;
+    }
+    /* ช่องเลขที่ต้องแทง (40 ตัว) */
+    .bet-cell.active {
+      background: linear-gradient(180deg, #16302b 0%, #0f2420 100%);
+      border: 1.5px solid #d4af37;
+      color: #fef08a;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    .bet-cell.active:active {
+      transform: scale(0.94);
+    }
+    /* ช่องเลขที่จิ้มแล้ว (แตะติ๊ก) */
+    .bet-cell.active.ticked {
+      background: #10b981;
+      border-color: #6ee7b7;
+      color: #052e16;
+      box-shadow: none;
+    }
+    .bet-cell.active.ticked::after {
+      content: '✓';
+      position: absolute;
+      top: 1px;
+      right: 3px;
+      font-size: 0.62rem;
+      font-weight: 900;
+    }
+    /* ช่องเลขที่ถูกตัดออก (60 ตัว) */
+    .bet-cell.cut {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      color: #334155;
+      font-weight: 500;
+    }
+    /* ช่องผลรางวัลที่ออกจริง (โหมด Track ย้อนหลัง) */
+    .bet-cell.winner {
+      background: linear-gradient(180deg, #78350f 0%, #92400e 100%) !important;
+      border: 2px solid #fbbf24 !important;
+      color: #fff !important;
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.45);
+    }
+
+    /* มุมมองรวมเฉพาะ 40 ตัว (5 คอลัมน์) */
+    .grid-40 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 10px 0 12px; }
     .num-card {
       background: #0f172a;
       border: 1px solid rgba(16, 185, 129, 0.45);
@@ -291,17 +390,23 @@
       font-size: 1.05rem;
       font-weight: 700;
       letter-spacing: 0.5px;
+      cursor: pointer;
     }
     .num-card.mixed {
       border-color: rgba(52, 211, 153, 0.75);
       background: linear-gradient(180deg, #0f172a 0%, #0d2622 100%);
     }
+    .num-card.ticked {
+      background: #10b981;
+      color: #052e16;
+      border-color: #6ee7b7;
+    }
     .num-card.winner {
       border-color: #fbbf24;
       background: linear-gradient(180deg, #451a03 0%, #78350f 100%);
       color: #fef3c7;
-      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45);
     }
+
     details.cut-details {
       background: #0b1220;
       border: 1px solid #263449;
@@ -492,7 +597,7 @@
   <!-- ผลลัพธ์ 40 ตัว -->
   <div class="card">
     <div class="card-title">
-      <span style="color:#34d399; font-size:1rem;">ชุดเลขแทง 40 ตัว (เน้นเลขผสม 2 เด้ง)</span>
+      <span style="color:#34d399; font-size:1rem;">ผังจิ้มแทง 40 ตัว (เทียบตาราง 00–99)</span>
       <span class="tag tag-green" id="cutSummaryBadge">เหลือแทง 40</span>
     </div>
 
@@ -501,7 +606,20 @@
     <div class="mix-meter" id="mixMeter"></div>
     <div class="dist-bar" id="distBar"></div>
 
-    <div class="grid-40" id="grid40"></div>
+    <!-- แถบเลือกมุมมอง & ตัวนับติ๊ก -->
+    <div class="board-toolbar">
+      <div class="view-tabs">
+        <button type="button" class="btn btn-ghost active-tab" id="btnViewBoard" onclick="setBoardView('board')">ผัง 00–99 (6 คอลัมน์)</button>
+        <button type="button" class="btn btn-ghost" id="btnViewCompact" onclick="setBoardView('compact')">เฉพาะ 40 ตัว</button>
+      </div>
+      <div style="display:flex; align-items:center; gap:5px;">
+        <span class="tick-status" id="tickCounter">จิ้มแล้ว 0/40</span>
+        <button type="button" class="btn btn-ghost" style="padding:4px 8px; font-size:0.72rem;" onclick="clearTicked()">รีเซ็ตติ๊ก</button>
+      </div>
+    </div>
+
+    <!-- ผังตาราง 6 คอลัมน์ 00-99 -->
+    <div id="betBoardContainer"></div>
 
     <button class="btn btn-green" onclick="copyNumbers('space')">
       📋 คัดลอกแบบเว้นวรรค (พร้อมวางแทง)
@@ -523,7 +641,7 @@
 
 <script>
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbz4GTxUVEUPZjbjM379YttaFc6d8zN4Jvi9HOdJnhlTCUACU7n5dr_tgj9sgUGhJN8kwQ/exec';
-  const STORAGE_KEY = 'hanoi_vip_2deng_v8_store';
+  const STORAGE_KEY = 'hanoi_vip_2deng_v9_store';
 
   const THAI_MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 
@@ -584,11 +702,13 @@
       chkEdgeSum: true,
       chkExtreme2D: true,
       seed: 1,
-      actualVip: null // { top2, bot2, date } สำหรับตรวจผลย้อนหลัง
+      actualVip: null,
+      tickedNums: []
     };
   }
 
   let store = {
+    viewMode: 'board',
     byDate: {}
   };
 
@@ -600,14 +720,14 @@
     let raw = null;
     try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
     if (!raw) { try { raw = sessionStorage.getItem(STORAGE_KEY); } catch (e) {} }
-    if (!raw && window.name && window.name.startsWith('HVIP8:')) {
+    if (!raw && window.name && window.name.startsWith('HVIP9:')) {
       raw = window.name.slice(6);
     }
     if (raw) {
       try {
         const parsed = JSON.parse(raw);
         if (parsed && parsed.byDate) {
-          store = parsed;
+          store = Object.assign({ viewMode: 'board', byDate: {} }, parsed);
         }
       } catch (e) {}
     }
@@ -619,12 +739,39 @@
     const str = JSON.stringify(store);
     try { localStorage.setItem(STORAGE_KEY, str); } catch (e) {}
     try { sessionStorage.setItem(STORAGE_KEY, str); } catch (e) {}
-    try { window.name = 'HVIP8:' + str; } catch (e) {}
+    try { window.name = 'HVIP9:' + str; } catch (e) {}
     const badge = document.getElementById('saveBadge');
     if (badge) {
       badge.textContent = '✓ บันทึกแล้ว';
       setTimeout(() => { badge.textContent = '💾 บันทึกอัตโนมัติ'; }, 1200);
     }
+  }
+
+  function setBoardView(mode) {
+    store.viewMode = mode;
+    document.getElementById('btnViewBoard').classList.toggle('active-tab', mode === 'board');
+    document.getElementById('btnViewCompact').classList.toggle('active-tab', mode === 'compact');
+    persistStore();
+    calculate();
+  }
+
+  function toggleTickNum(num) {
+    if (!Array.isArray(state.tickedNums)) state.tickedNums = [];
+    const idx = state.tickedNums.indexOf(num);
+    if (idx >= 0) {
+      state.tickedNums.splice(idx, 1);
+    } else {
+      state.tickedNums.push(num);
+    }
+    persistStore();
+    calculate();
+  }
+
+  function clearTicked() {
+    state.tickedNums = [];
+    persistStore();
+    calculate();
+    showToast('ล้างเครื่องหมายติ๊กแล้ว');
   }
 
   function switchToDate(isoDate, autoFetchIfEmpty = true) {
@@ -640,6 +787,7 @@
 
     if (store.byDate[activeDateISO]) {
       state = Object.assign(createDefaultDayState(activeDateISO), store.byDate[activeDateISO]);
+      if (!Array.isArray(state.tickedNums)) state.tickedNums = [];
       DRAW_DEFS.forEach(d => {
         if (!state.draws[d.key]) state.draws[d.key] = { top: '', bot: '', mode: d.defaultMode, date: '' };
       });
@@ -652,6 +800,9 @@
     document.getElementById('chkFront2').checked = state.chkFront2;
     document.getElementById('chkEdgeSum').checked = state.chkEdgeSum;
     document.getElementById('chkExtreme2D').checked = state.chkExtreme2D;
+
+    document.getElementById('btnViewBoard').classList.toggle('active-tab', store.viewMode === 'board');
+    document.getElementById('btnViewCompact').classList.toggle('active-tab', store.viewMode === 'compact');
 
     updateControlPills();
     renderDrawRows();
@@ -869,6 +1020,62 @@
     return '';
   }
 
+  function renderBettingBoard(activeSet, tickedSet, winSet) {
+    const container = document.getElementById('betBoardContainer');
+
+    if (store.viewMode === 'compact') {
+      container.innerHTML = `<div class="grid-40">${
+        currentBetNumbers.map(n => {
+          const clsList = ['num-card'];
+          if (numType(n) === 'mixed') clsList.push('mixed');
+          if (tickedSet.has(n)) clsList.push('ticked');
+          if (winSet.has(n)) clsList.push('winner');
+          return `<div class="${clsList.join(' ')}" onclick="toggleTickNum('${n}')">${n}</div>`;
+        }).join('')
+      }</div>`;
+      return;
+    }
+
+    // ผัง 6 คอลัมน์ต่อแถว (00-05 ... 90-95 และแถวสุดท้าย 96-99 จัดกึ่งกลางเหมือนหน้าเว็บแทง)
+    let html = '<div class="bet-board-wrap">';
+    for (let start = 0; start <= 90; start += 6) {
+      html += '<div class="bet-row-6">';
+      for (let i = start; i < start + 6; i++) {
+        const num = String(i).padStart(2, '0');
+        const isActive = activeSet.has(num);
+        if (isActive) {
+          const cls = ['bet-cell', 'active'];
+          if (tickedSet.has(num)) cls.push('ticked');
+          if (winSet.has(num)) cls.push('winner');
+          html += `<div class="${cls.join(' ')}" onclick="toggleTickNum('${num}')">${num}</div>`;
+        } else {
+          html += `<div class="bet-cell cut">${num}</div>`;
+        }
+      }
+      html += '</div>';
+    }
+
+    // แถวที่ 17: 96, 97, 98, 99 จัดอยู่ตรงกลาง (คอลัมน์ที่ 2, 3, 4, 5 จาก 6 คอลัมน์)
+    html += '<div class="bet-row-last4">';
+    html += '<div></div>';
+    for (let i = 96; i <= 99; i++) {
+      const num = String(i).padStart(2, '0');
+      const isActive = activeSet.has(num);
+      if (isActive) {
+        const cls = ['bet-cell', 'active'];
+        if (tickedSet.has(num)) cls.push('ticked');
+        if (winSet.has(num)) cls.push('winner');
+        html += `<div class="${cls.join(' ')}" onclick="toggleTickNum('${num}')">${num}</div>`;
+      } else {
+        html += `<div class="bet-cell cut">${num}</div>`;
+      }
+    }
+    html += '<div></div>';
+    html += '</div></div>';
+
+    container.innerHTML = html;
+  }
+
   function calculate() {
     const cutSet = new Set();
     const tierCards = [];
@@ -1017,16 +1224,22 @@
     });
 
     currentBetNumbers = remaining.sort();
+    const activeSet = new Set(currentBetNumbers);
     const totalCut = 100 - currentBetNumbers.length;
 
-    // ตรวจผลย้อนหลังอัตโนมัติ (ถ้ามีผล VIP จริงของวันที่เลือก)
+    // อัปเดตตัวนับติ๊กเฉพาะตัวที่อยู่ในชุด 40 ตัว
+    const validTicks = (state.tickedNums || []).filter(n => activeSet.has(n));
+    const tickedSet = new Set(validTicks);
+    document.getElementById('tickCounter').textContent = `จิ้มแล้ว ${validTicks.length}/${currentBetNumbers.length}`;
+
+    // ตรวจผลย้อนหลังอัตโนมัติ
     const bannerEl = document.getElementById('backtestBanner');
     let winSet = new Set();
     if (state.actualVip && state.actualVip.top2 && state.actualVip.bot2) {
       const t2 = state.actualVip.top2;
       const b2 = state.actualVip.bot2;
-      const hitTop = currentBetNumbers.includes(t2);
-      const hitBot = currentBetNumbers.includes(b2);
+      const hitTop = activeSet.has(t2);
+      const hitBot = activeSet.has(b2);
       if (hitTop) winSet.add(t2);
       if (hitBot) winSet.add(b2);
 
@@ -1062,12 +1275,7 @@
       `<div class="dist-cell">${idx}x<strong>${c}</strong></div>`
     ).join('');
 
-    document.getElementById('grid40').innerHTML = currentBetNumbers
-      .map(n => {
-        const cls = winSet.has(n) ? 'winner' : (numType(n) === 'mixed' ? 'mixed' : '');
-        return `<div class="num-card ${cls}">${n}</div>`;
-      })
-      .join('');
+    renderBettingBoard(activeSet, tickedSet, winSet);
 
     document.getElementById('cutSummaryBadge').textContent = `เหลือแทง ${currentBetNumbers.length} | ตัด ${totalCut}`;
     document.getElementById('detailSummary').textContent = `📊 ดูรายละเอียดเลขที่ถูกตัดทั้ง 9 ด่าน (${totalCut} ตัว)`;
@@ -1086,7 +1294,6 @@
     `).join('');
   }
 
-  // ค้นหาผลจาก object ของรอบหวยตามวันที่ภาษาไทย (รองรับทั้ง latest, previous, previous2 และ history array)
   function findDrawByThaiDate(drawObj, targetThaiDate) {
     if (!drawObj) return null;
     const candidates = [];
@@ -1117,7 +1324,6 @@
       const data = json.data || {};
       let foundCount = 0;
 
-      // 1. ค้นหาผล VIP สำหรับฐานเมื่อวาน (prev1Thai), ย้อนหลัง 2 วัน (prev2Thai) และผลออกจริงของวันที่เลือก (targetThai)
       if (data.vip && data.vip.ok) {
         const formatVipTop = (obj) => obj.top3 || obj.top2 || '';
 
@@ -1148,7 +1354,6 @@
         }
       }
 
-      // 2. ค้นหาผลของรอบอื่นๆ ในวันที่เลือก (targetThai)
       const roundKeys = ['adhoc', 'special', 'normal', 'redcross', 'union', 'star', 'morning'];
       roundKeys.forEach(k => {
         if (data[k] && data[k].ok) {
@@ -1169,7 +1374,7 @@
         status.textContent = `อัปเดตสำเร็จ • พบข้อมูลตรงกับงวด ${targetThai} จำนวน ${foundCount} รายการ`;
         showToast(`พบผลงวด ${targetThai} (${foundCount} รายการ)`);
       } else {
-        status.textContent = `ไม่พบผลย้อนหลังของวันที่ ${targetThai} ใน API (ดึงได้เฉพาะงวดล่าสุดในระบบ — สามารถพิมพ์ตัวเลขในช่องด้านล่างเพื่อ Track ย้อนหลังได้ทันที)`;
+        status.textContent = `ไม่พบผลของวันที่ ${targetThai} ในระบบ (สามารถพิมพ์เลขลงช่องด้านล่างเพื่อคำนวณได้ทันที)`;
       }
     } catch (err) {
       status.textContent = 'ดึงข้อมูลไม่สำเร็จ: ตรวจสอบการ Deploy Google Apps Script หรืออินเทอร์เน็ต';
