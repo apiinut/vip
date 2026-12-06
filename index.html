@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0f172a" />
-  <title>ตัดเลขดับ ฮานอย VIP (สูตร 2 เด้ง)</title>
+  <title>ตัดเลขดับ ฮานอย VIP (สูตร 2 เด้ง v7)</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -25,100 +25,286 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 14px 12px 52px;
+      padding: 14px 12px 56px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       line-height: 1.45;
     }
     .container { max-width: 540px; margin: 0 auto; }
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
     .title { font-size: 1.12rem; font-weight: 700; margin: 0; color: #fff; }
     .subtitle { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
     .badge-save {
-      font-size: 0.72rem; background: var(--green-bg); color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.35); padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+      font-size: 0.72rem;
+      background: var(--green-bg);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
-    .card-title { font-size: 0.92rem; font-weight: 700; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .tag { font-size: 0.72rem; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
     .tag-blue { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
     .tag-amber { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
     .tag-green { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+    .tag-purple { background: rgba(168, 85, 247, 0.18); color: #c084fc; }
     .tag-gray { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      border: none; border-radius: 10px; padding: 11px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--primary); width: 100%; }
     .btn-primary:disabled { opacity: 0.6; cursor: wait; }
     .btn-green { background: var(--green); width: 100%; color: #052e16; font-weight: 700; }
-    .btn-ghost { background: #0f172a; border: 1px solid var(--border); color: #e2e8f0; padding: 7px 10px; font-size: 0.78rem; }
-    .btn-danger { background: var(--red-bg); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; padding: 7px 10px; font-size: 0.78rem; }
+    .btn-ghost {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+    }
+    .btn-danger {
+      background: var(--red-bg);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+    }
     .row-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .status-bar {
-      font-size: 0.78rem; color: var(--muted); margin-top: 8px; background: var(--card-soft);
-      padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(51, 65, 85, 0.6);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+      background: var(--card-soft);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(51, 65, 85, 0.6);
     }
-    .draw-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(51, 65, 85, 0.55); }
+    .draw-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+    }
     .draw-row:last-child { border-bottom: none; padding-bottom: 0; }
     .draw-info { display: flex; flex-direction: column; }
     .draw-name { font-size: 0.88rem; font-weight: 600; color: #f1f5f9; }
     .draw-sub { font-size: 0.72rem; color: var(--muted); }
     .draw-inputs { display: flex; align-items: center; gap: 6px; }
-    input[type="text"], textarea { background: #0f172a; border: 1px solid var(--border); color: #fff; border-radius: 8px; font-family: inherit; }
-    .num-box { width: 48px; height: 36px; text-align: center; font-size: 0.98rem; font-weight: 700; letter-spacing: 1px; }
-    .num-box:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    input[type="text"], textarea {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+    .num-box {
+      width: 48px;
+      height: 36px;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .num-box.wide3 {
+      width: 56px;
+      border-color: rgba(59, 130, 246, 0.55);
+    }
+    .num-box:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
     .mode-pill {
-      font-size: 0.72rem; padding: 5px 8px; border-radius: 7px; border: 1px solid var(--border);
-      background: #0f172a; color: #93c5fd; cursor: pointer; white-space: nowrap; font-weight: 600;
+      font-size: 0.72rem;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #93c5fd;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 600;
     }
     .mode-pill.off { color: #64748b; border-color: #1e293b; text-decoration: line-through; }
     .mode-pill.both { color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
     .mode-pill.smart { color: #34d399; border-color: rgba(16, 185, 129, 0.45); }
-    textarea { width: 100%; min-height: 62px; padding: 10px; font-size: 0.95rem; resize: vertical; }
-    .struct-row {
-      display: flex; align-items: center; justify-content: space-between;
-      background: #0f172a; border: 1px solid var(--border); padding: 8px 10px; border-radius: 9px; font-size: 0.82rem; margin-top: 8px;
+    textarea {
+      width: 100%;
+      min-height: 62px;
+      padding: 10px;
+      font-size: 0.95rem;
+      resize: vertical;
     }
+    .struct-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.81rem;
+      margin-top: 7px;
+    }
+    .struct-label { display: flex; flex-direction: column; }
+    .struct-sub { font-size: 0.7rem; color: var(--muted); }
     .mix-meter { display: flex; gap: 6px; margin-bottom: 8px; font-size: 0.74rem; }
-    .mix-pill { flex: 1; background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; text-align: center; color: var(--muted); }
+    .mix-pill {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+      color: var(--muted);
+    }
     .mix-pill strong { color: #f8fafc; font-size: 0.84rem; }
     .mix-pill.highlight { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.08); }
     .mix-pill.highlight strong { color: #34d399; }
     .dist-bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 10px; }
-    .dist-cell { background: #0f172a; border: 1px solid var(--border); border-radius: 6px; padding: 4px 2px; text-align: center; font-size: 0.68rem; color: var(--muted); }
+    .dist-cell {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 2px;
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
     .dist-cell strong { display: block; color: #34d399; font-size: 0.8rem; }
     .grid-40 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 12px 0; }
     .num-card {
-      background: #0f172a; border: 1px solid rgba(16, 185, 129, 0.45); color: #ecfdf5;
-      border-radius: 9px; padding: 9px 0; text-align: center; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.5px;
+      background: #0f172a;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #ecfdf5;
+      border-radius: 9px;
+      padding: 9px 0;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
     }
-    .num-card.mixed { border-color: rgba(52, 211, 153, 0.75); background: linear-gradient(180deg, #0f172a 0%, #0d2622 100%); }
-    details.cut-details { background: #0b1220; border: 1px solid #263449; border-radius: 12px; padding: 12px; margin-top: 6px; }
+    .num-card.mixed {
+      border-color: rgba(52, 211, 153, 0.75);
+      background: linear-gradient(180deg, #0f172a 0%, #0d2622 100%);
+    }
+    details.cut-details {
+      background: #0b1220;
+      border: 1px solid #263449;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 6px;
+    }
     details.cut-details summary {
-      cursor: pointer; font-weight: 700; font-size: 0.88rem; color: #f8fafc; list-style: none;
-      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #f8fafc;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
     details.cut-details summary::-webkit-details-marker { display: none; }
     details.cut-details summary::after { content: '▼'; font-size: 0.75rem; color: #cbd5e1; transition: transform 0.2s; }
     details.cut-details[open] summary::after { transform: rotate(180deg); }
     .tier-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-    .tier-card { background: #131c2e; border: 1px solid #253349; border-radius: 10px; padding: 10px 12px; }
-    .tier-card.balance { border-color: rgba(59, 130, 246, 0.55); background: #111c33; }
-    .tier-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
-    .tier-title { font-size: 0.84rem; font-weight: 700; color: #f1f5f9; }
+    .tier-card {
+      background: #131c2e;
+      border: 1px solid #253349;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .tier-card.filler {
+      border-color: rgba(168, 85, 247, 0.45);
+      background: #17132b;
+    }
+    .tier-card.balance {
+      border-color: rgba(59, 130, 246, 0.55);
+      background: #111c33;
+    }
+    .tier-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .tier-title { font-size: 0.83rem; font-weight: 700; color: #f1f5f9; }
+    .tier-card.filler .tier-title { color: #d8b4fe; }
     .tier-card.balance .tier-title { color: #60a5fa; }
-    .tier-count { font-size: 0.84rem; font-weight: 700; color: #f87171; white-space: nowrap; }
+    .tier-count { font-size: 0.83rem; font-weight: 700; color: #f87171; white-space: nowrap; }
+    .tier-card.filler .tier-count { color: #c084fc; }
     .tier-card.balance .tier-count { color: #60a5fa; }
-    .tier-nums { font-size: 0.84rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #fca5a5; letter-spacing: 0.3px; line-height: 1.5; word-break: break-word; }
+    .tier-nums {
+      font-size: 0.84rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #fca5a5;
+      letter-spacing: 0.3px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .tier-card.filler .tier-nums { color: #e9d5ff; }
     .tier-card.balance .tier-nums { color: #93c5fd; }
     .tier-empty { font-size: 0.8rem; color: #64748b; }
     .toast {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #10b981; color: #052e16;
-      font-weight: 700; padding: 9px 18px; border-radius: 999px; font-size: 0.85rem; box-shadow: 0 8px 20px rgba(0,0,0,0.45);
-      opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99;
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #052e16;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 99;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -142,14 +328,14 @@
       <button class="btn btn-ghost" style="flex:1" onclick="fetchResults(true)">ดึงผลล่าสุด (ข้ามเช็กวันที่)</button>
       <button class="btn btn-danger" onclick="clearTodayDraws()">ล้างผลวันนี้</button>
     </div>
-    <div class="status-bar" id="fetchStatus">พร้อมดึงข้อมูล • ตัดผลหวย + เลขอาจารย์ก่อน แล้วค่อยตัดพี่น้องเท่าที่จำเป็น</div>
+    <div class="status-bar" id="fetchStatus">พร้อมดึงข้อมูล • ตัดผลหวย + เลขอาจารย์ + วิเคราะห์สถิติ VIP 9 ชั้น</div>
   </div>
 
   <!-- กลุ่มที่ 1 -->
   <div class="card">
     <div class="card-title">
       <span>1. กลุ่มหลัก (ตัดตรง + กลับ)</span>
-      <span class="tag tag-blue">4 ตัว/รอบ</span>
+      <span class="tag tag-blue">VIP ใส่ 3 ตัวบนได้</span>
     </div>
     <div id="groupMain"></div>
   </div>
@@ -166,22 +352,22 @@
   <!-- กลุ่มที่ 3 -->
   <div class="card">
     <div class="card-title">
-      <span>3. กลุ่มสำรอง (เปิดเฉพาะวันขาดเลข)</span>
-      <span class="tag tag-gray">ค่าเริ่มต้น: ปิด</span>
+      <span>3. กลุ่มสำรอง &amp; VIP ย้อนหลัง 2 วัน</span>
+      <span class="tag tag-gray">ตั้งค่าได้</span>
     </div>
     <div id="groupReserve"></div>
   </div>
 
-  <!-- เลขเจาะอาจารย์ & ตัวตัดโครงสร้าง -->
+  <!-- กลุ่มที่ 4: เลขอาจารย์ & สถิติวิเคราะห์ VIP -->
   <div class="card">
     <div class="card-title">
-      <span>4. เลขเจาะอาจารย์ &amp; ตัวตัดโครงสร้าง</span>
+      <span>4. เลขเจาะอาจารย์ &amp; วิเคราะห์สถิติ VIP</span>
       <div style="display:flex; align-items:center; gap:6px;">
         <span class="tag tag-blue" id="teacherCount">0 ตัว</span>
         <button type="button" class="mode-pill both" id="btnTeacherMode" onclick="cycleTeacherMode()">ตัดตรง+กลับ</button>
       </div>
     </div>
-    <textarea id="teacherInput" placeholder="พิมพ์เลขอาจารย์ เช่น 06 84 01 03 07 41 (ตัดทั้งตรงและกลับให้อัตโนมัติ)" oninput="onTeacherChange()"></textarea>
+    <textarea id="teacherInput" placeholder="พิมพ์เลขอาจารย์ เช่น 19 03 16 15 13 32 (ตัดทั้งตรงและกลับให้อัตโนมัติ)" oninput="onTeacherChange()"></textarea>
     <div class="row-actions">
       <button class="btn btn-ghost" onclick="insertSpace()">␣ เว้นวรรค</button>
       <button class="btn btn-ghost" onclick="keepTeacherToday()">📌 คงเลขเดิมไว้วันนี้</button>
@@ -189,12 +375,35 @@
     </div>
 
     <div class="struct-row">
-      <span>ตัดเลขเบิ้ล (00–99)</span>
+      <div class="struct-label">
+        <span>ชั้นที่ 4: เลขเบิ้ลครบทั้ง 10 ตัว (00–99)</span>
+        <span class="struct-sub">รวมเบิ้ลสุดขั้ว 6 ตัว + เบิ้ลที่เหลือ 4 ตัว (11,33,66,88)</span>
+      </div>
       <input type="checkbox" id="chkDouble" checked onchange="saveAndCalc()" />
     </div>
+
     <div class="struct-row">
-      <span>เลขพี่น้อง (01,10..) • ปกป้องคู่ผสม 45/54/56/65</span>
-      <button type="button" class="mode-pill smart" id="btnSiblingMode" onclick="cycleSiblingMode()">ตัดเท่าที่จำเป็น</button>
+      <div class="struct-label">
+        <span>ชั้นที่ 5: ร้อย–สิบ VIP เมื่อวาน (เฉพาะตัวตรง)</span>
+        <span class="struct-sub" id="front2Preview">กรอก 3 ตัวบน VIP เมื่อวานเพื่อตัดอัตโนมัติ (เช่น 591 → 59)</span>
+      </div>
+      <input type="checkbox" id="chkFront2" checked onchange="saveAndCalc()" />
+    </div>
+
+    <div class="struct-row">
+      <div class="struct-label">
+        <span>ชั้นที่ 6: แต้มรวมสุดขอบ (0–2 และ 16–18)</span>
+        <span class="struct-sub">ตัด 8 ตัวไม่รวมเบิ้ล: 01, 10, 02, 20, 79, 97, 89, 98</span>
+      </div>
+      <input type="checkbox" id="chkEdgeSum" checked onchange="saveAndCalc()" />
+    </div>
+
+    <div class="struct-row">
+      <div class="struct-label">
+        <span>ด่านเติม 1: สุดขั้ว 2 มิติ (สูง-ต่ำ × คู่-คี่)</span>
+        <span class="struct-sub">คัดกรองกระจายตัวจาก 12 ตัวเท่าที่จำเป็นก่อนเกลี่ย</span>
+      </div>
+      <input type="checkbox" id="chkExtreme2D" checked onchange="saveAndCalc()" />
     </div>
   </div>
 
@@ -220,7 +429,7 @@
     </div>
 
     <details class="cut-details" open>
-      <summary id="detailSummary">📊 ดูรายละเอียดเลขที่ถูกตัดทั้ง 12 ชั้น + เกลี่ยสมดุล (60 ตัว)</summary>
+      <summary id="detailSummary">📊 ดูรายละเอียดเลขที่ถูกตัดทั้ง 9 ด่าน (60 ตัว)</summary>
       <div class="tier-stack" id="cutDetailList"></div>
     </details>
   </div>
@@ -230,33 +439,24 @@
 
 <script>
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbz4GTxUVEUPZjbjM379YttaFc6d8zN4Jvi9HOdJnhlTCUACU7n5dr_tgj9sgUGhJN8kwQ/exec';
-  const STORAGE_KEY = 'hanoi_vip_2deng_v6_state';
+  const STORAGE_KEY = 'hanoi_vip_2deng_v7_state';
 
   const DRAW_DEFS = [
-    { key: 'vipPrev', label: 'VIP เมื่อวาน', time: 'ฐานชั้นที่ 1 (รอด 99.2%)', group: 'main', defaultMode: 'both' },
-    { key: 'adhoc', label: 'ฮานอยเฉพาะกิจ', time: '16:30 น. (ซ้ำกลับ 0.8%)', group: 'main', defaultMode: 'both' },
-    { key: 'special', label: 'ฮานอยพิเศษ', time: '17:30 น. (รอบหลัก)', group: 'main', defaultMode: 'both' },
-    { key: 'normal', label: 'ฮานอยปกติ', time: '18:30 น. (รอบหลัก)', group: 'main', defaultMode: 'both' },
-    { key: 'redcross', label: 'ฮานอยกาชาด', time: '16:30 น. (ซ้ำตรง 1.6%)', group: 'precise', defaultMode: 'straight' },
-    { key: 'union', label: 'ฮานอยสามัคคี', time: '17:30 น. (ซ้ำตรง 2.4%)', group: 'precise', defaultMode: 'straight' },
-    { key: 'star', label: 'ฮานอยสตาร์', time: '12:30 น. (สำรอง)', group: 'reserve', defaultMode: 'off' },
-    { key: 'morning', label: 'ฮานอยเช้า', time: '08:30 น. (สำรอง)', group: 'reserve', defaultMode: 'off' }
+    { key: 'vipPrev', label: 'VIP เมื่อวาน (ใส่ 3 ตัวบนได้)', time: 'ฐานชั้นที่ 1 (ตัดตรง+กลับ)', group: 'main', defaultMode: 'both', maxLen: 3, placeholder: '3ตัวบน' },
+    { key: 'adhoc', label: 'ฮานอยเฉพาะกิจ', time: '16:30 น. (ซ้ำกลับ 0.8%)', group: 'main', defaultMode: 'both', maxLen: 2, placeholder: 'บน' },
+    { key: 'special', label: 'ฮานอยพิเศษ', time: '17:30 น. (รอบหลัก)', group: 'main', defaultMode: 'both', maxLen: 2, placeholder: 'บน' },
+    { key: 'normal', label: 'ฮานอยปกติ', time: '18:30 น. (รอบหลัก)', group: 'main', defaultMode: 'both', maxLen: 2, placeholder: 'บน' },
+    { key: 'redcross', label: 'ฮานอยกาชาด', time: '16:30 น. (ซ้ำตรง 1.6%)', group: 'precise', defaultMode: 'straight', maxLen: 2, placeholder: 'บน' },
+    { key: 'union', label: 'ฮานอยสามัคคี', time: '17:30 น. (ซ้ำตรง 2.4%)', group: 'precise', defaultMode: 'straight', maxLen: 2, placeholder: 'บน' },
+    { key: 'vipPrev2', label: 'VIP ย้อนหลัง 2 วัน', time: 'ชั้นที่ 7 (ตัดเฉพาะตัวตรง)', group: 'reserve', defaultMode: 'straight', maxLen: 2, placeholder: 'บน' },
+    { key: 'star', label: 'ฮานอยสตาร์', time: '12:30 น. (สำรอง)', group: 'reserve', defaultMode: 'off', maxLen: 2, placeholder: 'บน' },
+    { key: 'morning', label: 'ฮานอยเช้า', time: '08:30 น. (สำรอง)', group: 'reserve', defaultMode: 'off', maxLen: 2, placeholder: 'บน' }
   ];
 
-  const LAYER_ORDER = [
-    { key: 'vipPrev', title: 'ชั้นที่ 1: ฮานอย VIP เมื่อวาน' },
-    { key: 'special', title: 'ชั้นที่ 2: ฮานอยพิเศษ วันนี้ 17:30' },
-    { key: 'normal', title: 'ชั้นที่ 3: ฮานอยปกติ วันนี้ 18:30' },
-    { key: 'adhoc', title: 'ชั้นที่ 4: ฮานอยเฉพาะกิจ วันนี้ 16:30' },
-    { key: 'redcross', title: 'ชั้นที่ 5: ฮานอยกาชาด วันนี้ 16:30' },
-    { key: 'union', title: 'ชั้นที่ 6: ฮานอยสามัคคี วันนี้ 17:30' },
-    { key: 'star', title: 'ชั้นที่ 7: ฮานอยสตาร์ วันนี้ 12:30' },
-    { key: 'morning', title: 'ชั้นที่ 8: ฮานอยเช้า วันนี้ 08:30' }
-  ];
-
-  // แยกพี่น้องกลุ่มนอก (ต่ำ-ต่ำ / สูง-สูง) กับคู่กลาง (เลขผสม 45, 54, 56, 65)
-  const SIBLINGS_OUTER = ['01','10','12','21','23','32','34','43','67','76','78','87','89','98','09','90'];
-  const SIBLINGS_MIXED = ['45','54','56','65'];
+  // แต้มรวมสุดขอบ 0-2 และ 16-18 (ไม่รวมเลขเบิ้ล)
+  const EDGE_SUM_NUMS = ['01', '10', '02', '20', '79', '97', '89', '98'];
+  // สุดขั้ว 2 มิติ: ต่ำ-ต่ำ+คู่-คู่ และ สูง-สูง+คี่-คี่ (12 ตัวไม่รวมเบิ้ล)
+  const EXTREME_2D_NUMS = ['02', '04', '20', '24', '40', '42', '57', '59', '75', '79', '95', '97'];
 
   function getThaiDateStr(offsetDays = 0) {
     const months = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
@@ -268,19 +468,22 @@
   let state = {
     savedDate: getThaiDateStr(0),
     draws: {
-      vipPrev: { top: '91', bot: '42', mode: 'both', date: getThaiDateStr(-1) },
+      vipPrev: { top: '591', bot: '42', mode: 'both', date: getThaiDateStr(-1) },
       adhoc: { top: '', bot: '', mode: 'both', date: '' },
       special: { top: '', bot: '', mode: 'both', date: '' },
       normal: { top: '', bot: '', mode: 'both', date: '' },
       redcross: { top: '', bot: '', mode: 'straight', date: '' },
       union: { top: '', bot: '', mode: 'straight', date: '' },
+      vipPrev2: { top: '77', bot: '68', mode: 'straight', date: getThaiDateStr(-2) },
       star: { top: '', bot: '', mode: 'off', date: '' },
       morning: { top: '', bot: '', mode: 'off', date: '' }
     },
     teacherText: '',
-    teacherMode: 'both',    // 'both' | 'straight' | 'off'
+    teacherMode: 'both',
     chkDouble: true,
-    siblingMode: 'smart',   // 'smart' (ตัดเท่าที่จำเป็น) | 'all' (ตัดทั้งหมด) | 'off' (ปิดตัด)
+    chkFront2: true,
+    chkEdgeSum: true,
+    chkExtreme2D: true,
     seed: 1
   };
 
@@ -290,7 +493,7 @@
     let raw = null;
     try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
     if (!raw) { try { raw = sessionStorage.getItem(STORAGE_KEY); } catch (e) {} }
-    if (!raw && window.name && window.name.startsWith('HVIP6:')) {
+    if (!raw && window.name && window.name.startsWith('HVIP7:')) {
       raw = window.name.slice(6);
     }
     if (raw) {
@@ -310,7 +513,7 @@
     const str = JSON.stringify(state);
     try { localStorage.setItem(STORAGE_KEY, str); } catch (e) {}
     try { sessionStorage.setItem(STORAGE_KEY, str); } catch (e) {}
-    try { window.name = 'HVIP6:' + str; } catch (e) {}
+    try { window.name = 'HVIP7:' + str; } catch (e) {}
     const badge = document.getElementById('saveBadge');
     if (badge) {
       badge.textContent = '✓ บันทึกแล้ว';
@@ -333,13 +536,6 @@
     saveAndCalc();
   }
 
-  function cycleSiblingMode() {
-    const order = ['smart', 'all', 'off'];
-    state.siblingMode = order[(order.indexOf(state.siblingMode) + 1) % order.length];
-    updateControlPills();
-    saveAndCalc();
-  }
-
   function modeLabel(mode) {
     if (mode === 'both') return 'ตัดตรง+กลับ';
     if (mode === 'straight') return 'ตัดเฉพาะตรง';
@@ -356,18 +552,6 @@
     const tBtn = document.getElementById('btnTeacherMode');
     tBtn.className = `mode-pill ${state.teacherMode}`;
     tBtn.textContent = modeLabel(state.teacherMode);
-
-    const sBtn = document.getElementById('btnSiblingMode');
-    if (state.siblingMode === 'smart') {
-      sBtn.className = 'mode-pill smart';
-      sBtn.textContent = 'ตัดเท่าที่จำเป็น';
-    } else if (state.siblingMode === 'all') {
-      sBtn.className = 'mode-pill both';
-      sBtn.textContent = 'ตัดทั้งหมด 20 ตัว';
-    } else {
-      sBtn.className = 'mode-pill off';
-      sBtn.textContent = 'ปิดตัด';
-    }
   }
 
   function renderDrawRows() {
@@ -383,16 +567,17 @@
       const row = document.createElement('div');
       row.className = 'draw-row';
       const dateHint = item.date ? ` • ${item.date}` : '';
+      const wideClass = def.maxLen === 3 ? 'wide3' : '';
       row.innerHTML = `
         <div class="draw-info">
           <span class="draw-name">${def.label}</span>
           <span class="draw-sub">${def.time}${dateHint}</span>
         </div>
         <div class="draw-inputs">
-          <input type="text" inputmode="numeric" maxlength="2" class="num-box" placeholder="บน"
-            value="${item.top}" oninput="onNumInput('${def.key}','top',this)" />
+          <input type="text" inputmode="numeric" maxlength="${def.maxLen}" class="num-box ${wideClass}" placeholder="${def.placeholder}"
+            value="${item.top}" oninput="onNumInput('${def.key}','top',${def.maxLen},this)" />
           <input type="text" inputmode="numeric" maxlength="2" class="num-box" placeholder="ล่าง"
-            value="${item.bot}" oninput="onNumInput('${def.key}','bot',this)" />
+            value="${item.bot}" oninput="onNumInput('${def.key}','bot',2,this)" />
           <button type="button" class="mode-pill ${item.mode}" onclick="cycleMode('${def.key}')">
             ${modeLabel(item.mode)}
           </button>
@@ -402,8 +587,8 @@
     });
   }
 
-  function onNumInput(key, field, el) {
-    el.value = el.value.replace(/\D/g, '').slice(0, 2);
+  function onNumInput(key, field, maxLen, el) {
+    el.value = el.value.replace(/\D/g, '').slice(0, maxLen);
     state.draws[key][field] = el.value;
     saveAndCalc();
   }
@@ -434,7 +619,7 @@
 
   function clearTodayDraws() {
     DRAW_DEFS.forEach(d => {
-      if (d.key !== 'vipPrev') {
+      if (d.key !== 'vipPrev' && d.key !== 'vipPrev2') {
         state.draws[d.key].top = '';
         state.draws[d.key].bot = '';
         state.draws[d.key].date = '';
@@ -499,6 +684,9 @@
 
   function saveAndCalc() {
     state.chkDouble = document.getElementById('chkDouble').checked;
+    state.chkFront2 = document.getElementById('chkFront2').checked;
+    state.chkEdgeSum = document.getElementById('chkEdgeSum').checked;
+    state.chkExtreme2D = document.getElementById('chkExtreme2D').checked;
     persistState();
     calculate();
   }
@@ -507,6 +695,17 @@
     state.seed = (state.seed % 997) + 1;
     saveAndCalc();
     showToast('สลับชุดเกลี่ยสมดุลใหม่แล้ว');
+  }
+
+  function extractLast2(val) {
+    if (/^\d{3}$/.test(val)) return val.slice(1, 3);
+    if (/^\d{2}$/.test(val)) return val;
+    return '';
+  }
+
+  function extractFront2(val) {
+    if (/^\d{3}$/.test(val)) return val.slice(0, 2);
+    return '';
   }
 
   function calculate() {
@@ -524,37 +723,40 @@
       return uniqueNew;
     };
 
-    // ชั้นที่ 1 - 8: ผลหวยฮานอยรอบต่างๆ
-    LAYER_ORDER.forEach(layer => {
-      const item = state.draws[layer.key];
-      let rawList = [];
-      if (item.mode !== 'off') {
-        [item.top, item.bot].forEach(val => {
-          if (/^\d{2}$/.test(val)) {
-            rawList.push(val);
-            if (item.mode === 'both') rawList.push(rev2(val));
-          }
-        });
-      }
-      tierCards.push({
-        title: `${layer.title} ${modeTagText(item.mode)}`,
-        nums: claimNumbers(rawList),
-        isBalance: false
+    const getDrawNumbers = (key) => {
+      const item = state.draws[key];
+      if (!item || item.mode === 'off') return [];
+      const list = [];
+      [extractLast2(item.top), extractLast2(item.bot)].forEach(val => {
+        if (/^\d{2}$/.test(val)) {
+          list.push(val);
+          if (item.mode === 'both') list.push(rev2(val));
+        }
       });
-    });
+      return list;
+    };
 
-    // ชั้นที่ 9: เลขเบิ้ล (00-99)
-    let doubleRaw = [];
-    if (state.chkDouble) {
-      for (let i = 0; i < 10; i++) doubleRaw.push(`${i}${i}`);
-    }
+    // ชั้นที่ 1: กลุ่มหลัก (VIP เมื่อวาน, พิเศษ, ปกติ, เฉพาะกิจ)
+    const mainKeys = ['vipPrev', 'special', 'normal', 'adhoc'];
+    let mainRaw = [];
+    mainKeys.forEach(k => mainRaw.push(...getDrawNumbers(k)));
     tierCards.push({
-      title: 'ชั้นที่ 9: เลขเบิ้ล (00–99)',
-      nums: claimNumbers(doubleRaw),
-      isBalance: false
+      title: 'ชั้นที่ 1: กลุ่มหลัก (VIP เมื่อวาน + พิเศษ + ปกติ + เฉพาะกิจ)',
+      nums: claimNumbers(mainRaw),
+      style: ''
     });
 
-    // ชั้นที่ 10: เลขเจาะอาจารย์ (ค่าเริ่มต้น: ตรง+กลับ)
+    // ชั้นที่ 2: กลุ่มเสริมแม่นตรง (กาชาด, สามัคคี + รอบสำรองหากเปิด)
+    const subKeys = ['redcross', 'union', 'star', 'morning'];
+    let subRaw = [];
+    subKeys.forEach(k => subRaw.push(...getDrawNumbers(k)));
+    tierCards.push({
+      title: 'ชั้นที่ 2: กลุ่มเสริมแม่นตรง (กาชาด + สามัคคี)',
+      nums: claimNumbers(subRaw),
+      style: ''
+    });
+
+    // ชั้นที่ 3: เลขเจาะอาจารย์ (ตรง+กลับ)
     const teacherBase = parseTeacherNumbers(state.teacherText);
     document.getElementById('teacherCount').textContent = `${teacherBase.length} ตัว`;
     let teacherExpanded = [];
@@ -565,70 +767,78 @@
       });
     }
     tierCards.push({
-      title: `ชั้นที่ 10: เลขเจาะอาจารย์ / เลขกระแส ${modeTagText(state.teacherMode)}`,
+      title: `ชั้นที่ 3: เลขเจาะอาจารย์ ${modeTagText(state.teacherMode)}`,
       nums: claimNumbers(teacherExpanded),
-      isBalance: false
+      style: ''
     });
 
-    // ชั้นที่ 11: เลขพี่น้อง / เรียง (ตัดหลังจากผลหวยและเลขอาจารย์ทั้งหมด)
+    // ชั้นที่ 4: เลขเบิ้ลครบทั้ง 10 ตัว (00-99)
+    let doubleRaw = [];
+    if (state.chkDouble) {
+      for (let i = 0; i < 10; i++) doubleRaw.push(`${i}${i}`);
+    }
+    tierCards.push({
+      title: 'ชั้นที่ 4: เลขเบิ้ลครบ 10 ตัว (00–99)',
+      nums: claimNumbers(doubleRaw),
+      style: ''
+    });
+
+    // ชั้นที่ 5: ร้อย-สิบ VIP เมื่อวาน (เฉพาะตัวตรง)
+    const front2Val = extractFront2(state.draws.vipPrev.top);
+    const previewEl = document.getElementById('front2Preview');
+    if (front2Val) {
+      previewEl.textContent = `ดึงจาก ${state.draws.vipPrev.top} → ตัดเลขหน้า "${front2Val}" (เฉพาะตัวตรง)`;
+    } else {
+      previewEl.textContent = 'กรอก 3 ตัวบน VIP เมื่อวานเพื่อตัดอัตโนมัติ (เช่น 591 → 59)';
+    }
+    const front2List = (state.chkFront2 && front2Val) ? [front2Val] : [];
+    tierCards.push({
+      title: 'ชั้นที่ 5: ร้อย–สิบ VIP เมื่อวาน (เฉพาะตัวตรง)',
+      nums: claimNumbers(front2List),
+      style: ''
+    });
+
+    // ชั้นที่ 6: แต้มรวมสุดขอบ 0-2 และ 16-18 (8 ตัวไม่รวมเบิ้ล)
+    const edgeList = state.chkEdgeSum ? [...EDGE_SUM_NUMS] : [];
+    tierCards.push({
+      title: 'ชั้นที่ 6: แต้มรวมสุดขอบ (0–2 และ 16–18)',
+      nums: claimNumbers(edgeList),
+      style: ''
+    });
+
+    // ชั้นที่ 7: VIP ย้อนหลัง 2 วัน (เฉพาะตัวตรง)
+    const vipPrev2List = getDrawNumbers('vipPrev2');
+    tierCards.push({
+      title: `ชั้นที่ 7: VIP ย้อนหลัง 2 วัน ${modeTagText(state.draws.vipPrev2.mode)}`,
+      nums: claimNumbers(vipPrev2List),
+      style: ''
+    });
+
     const all100 = Array.from({ length: 100 }, (_, i) => String(i).padStart(2, '0'));
     let remaining = all100.filter(n => !cutSet.has(n));
-    let siblingClaimed = [];
-    let siblingLabel = 'ชั้นที่ 11: เลขพี่น้อง / เรียง';
 
-    if (state.siblingMode === 'all') {
-      siblingLabel += ' (ตัดทั้งหมด)';
-      siblingClaimed = claimNumbers([...SIBLINGS_OUTER, ...SIBLINGS_MIXED]);
-    } else if (state.siblingMode === 'smart') {
-      siblingLabel += ' (ตัดเท่าที่จำเป็น)';
-      const needToCut = Math.max(0, remaining.length - 40);
-      if (needToCut > 0) {
-        const availOuter = SIBLINGS_OUTER.filter(n => !cutSet.has(n));
-        const pickOuter = stratifiedCutFromGroup(availOuter, needToCut, state.seed + 55);
-        siblingClaimed.push(...claimNumbers(pickOuter));
-        remaining = all100.filter(n => !cutSet.has(n));
-      }
-      const stillNeed = Math.max(0, remaining.length - 40);
-      if (stillNeed > 0) {
-        const availMixed = SIBLINGS_MIXED.filter(n => !cutSet.has(n));
-        const pickMixed = stratifiedCutFromGroup(availMixed, stillNeed, state.seed + 77);
-        siblingClaimed.push(...claimNumbers(pickMixed));
-      }
-      siblingClaimed.sort();
-    } else {
-      siblingLabel += ' (ปิดตัด)';
-    }
-
-    tierCards.push({
-      title: siblingLabel,
-      nums: siblingClaimed,
-      isBalance: false
-    });
-
-    remaining = all100.filter(n => !cutSet.has(n));
-
-    // ชั้นที่ 12: เลขสูง-สูงแท้ (ทำงานเฉพาะเมื่อยอดตัดยังไม่ถึง 60 ตัว)
-    let hhClaimed = [];
-    if (remaining.length > 40) {
-      const hhList = remaining.filter(n => numType(n) === 'hh');
-      const needToCut = remaining.length - 40;
-      const cutHH = stratifiedCutFromGroup(hhList, needToCut, state.seed);
-      hhClaimed = claimNumbers(cutHH).sort();
+    // ด่านเติมที่ 1: สุดขั้ว 2 มิติ (สูง-ต่ำ x คู่-คี่) แบบคัดกรองกระจายตัวเท่าที่จำเป็น
+    let extremeClaimed = [];
+    if (state.chkExtreme2D && remaining.length > 40) {
+      const needExt = remaining.length - 40;
+      const availExt = EXTREME_2D_NUMS.filter(n => !cutSet.has(n));
+      const cutExt = stratifiedCutFromGroup(availExt, needExt, state.seed + 33);
+      extremeClaimed = claimNumbers(cutExt).sort();
       remaining = all100.filter(n => !cutSet.has(n));
     }
     tierCards.push({
-      title: 'ชั้นที่ 12: เลขสูง-สูงแท้ (57–97)',
-      nums: hhClaimed,
-      isBalance: false
+      title: '🎯 ด่านเติมที่ 1: สุดขั้ว 2 มิติ (คัดกรองกระจายตัวเท่าที่จำเป็น)',
+      nums: extremeClaimed,
+      style: 'filler'
     });
 
-    // ชั้นสุดท้าย: เกลี่ยสมดุล 00-99
+    // ด่านเติมที่ 2: เกลี่ยสมดุล 00-99 (ตัดกลุ่ม ต่ำ-ต่ำ / สูง-สูง ที่เหลือ, ปกป้องเลขผสม)
     let balanceClaimed = [];
     if (remaining.length > 40) {
-      const llList = remaining.filter(n => numType(n) === 'll');
-      const needLL = remaining.length - 40;
-      const cutLL = stratifiedCutFromGroup(llList, needLL, state.seed + 101);
-      balanceClaimed.push(...claimNumbers(cutLL));
+      const nonMixed = remaining.filter(n => numType(n) !== 'mixed');
+      const needNonMix = remaining.length - 40;
+      const cutNonMix = stratifiedCutFromGroup(nonMixed, needNonMix, state.seed + 101);
+      balanceClaimed.push(...claimNumbers(cutNonMix));
       remaining = all100.filter(n => !cutSet.has(n));
     }
     if (remaining.length > 40) {
@@ -640,9 +850,9 @@
     }
     balanceClaimed.sort();
     tierCards.push({
-      title: '⚖️ เกลี่ยสมดุล 00–99 (ตัดส่วนเกินแบบกระจายตัว ไม่ตัดหาง)',
+      title: '⚖️ ด่านเติมที่ 2: เกลี่ยสมดุล ต่ำ-ต่ำ / สูง-สูง (ปกป้องเลขผสม)',
       nums: balanceClaimed,
-      isBalance: true
+      style: 'balance'
     });
 
     currentBetNumbers = remaining.sort();
@@ -673,17 +883,17 @@
       .join('');
 
     document.getElementById('cutSummaryBadge').textContent = `เหลือแทง ${currentBetNumbers.length} | ตัด ${totalCut}`;
-    document.getElementById('detailSummary').textContent = `📊 ดูรายละเอียดเลขที่ถูกตัดทั้ง 12 ชั้น + เกลี่ยสมดุล (${totalCut} ตัว)`;
+    document.getElementById('detailSummary').textContent = `📊 ดูรายละเอียดเลขที่ถูกตัดทั้ง 9 ด่าน (${totalCut} ตัว)`;
 
     document.getElementById('cutDetailList').innerHTML = tierCards.map(tc => `
-      <div class="tier-card ${tc.isBalance ? 'balance' : ''}">
+      <div class="tier-card ${tc.style}">
         <div class="tier-head">
           <span class="tier-title">${tc.title}</span>
           <span class="tier-count">${tc.nums.length} ตัว</span>
         </div>
         ${tc.nums.length > 0
           ? `<div class="tier-nums">${tc.nums.join(', ')}</div>`
-          : `<div class="tier-empty">— ไม่มีตัวตัดในชั้นนี้ —</div>`
+          : `<div class="tier-empty">— ไม่มีตัวตัดในด่านนี้ —</div>`
         }
       </div>
     `).join('');
@@ -707,18 +917,37 @@
       if (data.vip && data.vip.ok) {
         const vLatest = data.vip.latest;
         const vPrev = data.vip.previous;
+        const vPrev2 = data.vip.previous2 || (data.vip.history && data.vip.history[2]);
+
+        const formatVipTop = (obj) => obj.top3 || obj.top2 || '';
+
         if (ignoreDate) {
-          state.draws.vipPrev.top = vLatest.top2;
+          state.draws.vipPrev.top = formatVipTop(vLatest);
           state.draws.vipPrev.bot = vLatest.bottom2;
           state.draws.vipPrev.date = vLatest.date;
+          if (vPrev) {
+            state.draws.vipPrev2.top = vPrev.top2;
+            state.draws.vipPrev2.bot = vPrev.bottom2;
+            state.draws.vipPrev2.date = vPrev.date;
+          }
         } else if (vLatest.date === yesterdayThai) {
-          state.draws.vipPrev.top = vLatest.top2;
+          state.draws.vipPrev.top = formatVipTop(vLatest);
           state.draws.vipPrev.bot = vLatest.bottom2;
           state.draws.vipPrev.date = vLatest.date;
+          if (vPrev) {
+            state.draws.vipPrev2.top = vPrev.top2;
+            state.draws.vipPrev2.bot = vPrev.bottom2;
+            state.draws.vipPrev2.date = vPrev.date;
+          }
         } else if (vLatest.date === todayThai && vPrev) {
-          state.draws.vipPrev.top = vPrev.top2;
+          state.draws.vipPrev.top = formatVipTop(vPrev);
           state.draws.vipPrev.bot = vPrev.bottom2;
           state.draws.vipPrev.date = vPrev.date;
+          if (vPrev2) {
+            state.draws.vipPrev2.top = vPrev2.top2;
+            state.draws.vipPrev2.bot = vPrev2.bottom2;
+            state.draws.vipPrev2.date = vPrev2.date;
+          }
         }
       }
 
@@ -781,6 +1010,9 @@
   document.getElementById('todayLabel').textContent = `งวดวันที่ ${getThaiDateStr(0)}`;
   document.getElementById('teacherInput').value = state.teacherText || '';
   document.getElementById('chkDouble').checked = state.chkDouble;
+  document.getElementById('chkFront2').checked = state.chkFront2;
+  document.getElementById('chkEdgeSum').checked = state.chkEdgeSum;
+  document.getElementById('chkExtreme2D').checked = state.chkExtreme2D;
   updateControlPills();
   renderDrawRows();
   calculate();
